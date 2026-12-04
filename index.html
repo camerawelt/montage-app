@@ -1,0 +1,3079 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F2744">
+  <meta name="apple-mobile-web-app-title" content="CW-App">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>CW-App</title>
+  <style>
+    :root {
+      --bg: #eef2f6; --card: #ffffff; --ink: #122033; --muted: #5b6b7c; --line: #d5dee8;
+      --brand: #0F2744; --accent: #1f6feb; --ok: #1b7f4a; --ok-bg: #e7f7ee;
+      --err: #b42318; --err-bg: #fdecea; --info-bg: #fff6dd; --info: #7A4F00;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 17px; line-height: 1.35; -webkit-text-size-adjust: 100%; }
+    header { background: var(--brand); color: #fff; padding: 14px 16px 16px; }
+    header .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.3rem; font-weight: 700; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; color: #c9d6e5; }
+    header .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .langbtn { font-size: 0.72rem; font-weight: 700; letter-spacing: .04em;
+      color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28);
+      border-radius: 99px; padding: 3px 4px; cursor: pointer; white-space: nowrap;
+      width: auto; min-height: 0; line-height: 1.2; }
+    .langbtn span { opacity: .45; padding: 2px 6px; border-radius: 99px; }
+    .langbtn span.on { opacity: 1; background: rgba(255,255,255,.2); }
+    #userChip { font-size: 0.85rem; color: #fff; background: rgba(255,255,255,.12); border: 0;
+      border-radius: 99px; padding: 6px 10px; cursor: pointer; white-space: nowrap; width: auto; }
+    main { padding: 14px; max-width: 620px; margin: 0 auto; overflow-x: hidden; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; max-width: 100%; overflow-x: hidden; }
+    label { display: block; font-weight: 650; margin: 0 0 2px; }
+    .sub { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; margin-bottom: 6px; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea {
+      display: block; width: 100%; max-width: 100%; min-width: 0;
+      border: 1px solid #b7c3d0; border-radius: 10px; padding: 12px;
+      background: #fff; color: var(--ink); margin: 0 0 14px; min-height: 48px;
+    }
+    input[type="date"] { -webkit-appearance: none; appearance: none; line-height: 1.2; text-align: left; }
+    input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+    input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 4px; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    textarea { min-height: 72px; resize: vertical; }
+    .addr { margin: -8px 0 14px; padding: 8px 10px; background: #f4f7fa; border-radius: 8px;
+      color: var(--muted); font-size: 0.95rem; overflow-wrap: anywhere; }
+    .addr:empty { display: none; }
+    .toolbar { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 12px; }
+    .toolbar .grow { flex: 1; min-width: 0; }
+    .toolbar .grow input { margin-bottom: 0; }
+    .addbtn { flex-shrink: 0; width: 48px; height: 48px; margin: 0;
+      border: 0; border-radius: 50%; background: var(--brand); color: #fff;
+      font-size: 1.7rem; font-weight: 700; line-height: 1; cursor: pointer; padding: 0; }
+    .monthnav { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+    .monthnav select { flex: 1; margin: 0; }
+    .monthnav button { width: 48px; height: 48px; flex-shrink: 0; margin: 0;
+      border: 1px solid #b7c3d0; border-radius: 10px; background: #fff;
+      font-size: 1.5rem; cursor: pointer; color: var(--ink); line-height: 1; padding: 0; }
+    .monthnav button:disabled { opacity: 0.35; cursor: default; }
+    table.htab { width: 100%; max-width: 100%; border-collapse: collapse; font-size: .92rem; table-layout: fixed; }
+    table.htab th, table.htab td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    table.htab th { font-size: .75rem; font-weight: 650; color: var(--muted); text-align: left; }
+    table.htab th.h, table.htab td.h { text-align: right; }
+    table.htab .d { width: 4.3rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table.htab .o { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    table.htab .h { width: 5.2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.htab tfoot tr.sum { font-size: inherit; }
+    table.htab tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--ink); color: var(--ink); }
+    @media (max-width: 380px) {
+      table.htab { font-size: .88rem; }
+      table.htab th, table.htab td { padding: 8px 4px; }
+    }
+    .st-worker { font-weight: 700; margin: 12px 0 6px; }
+    .st-worker:first-child { margin-top: 0; }
+    table.htab tbody tr.clickable { cursor: pointer; }
+    table.htab tbody tr.clickable:hover, table.htab tbody tr.clickable:focus { background: #f4f7fa; }
+    table.htab tbody tr.clickable:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+    #stDetail { position: fixed; inset: 0; background: rgba(18,32,51,.45); z-index: 40;
+      display: none; align-items: flex-end; justify-content: center; }
+    #stDetail.on { display: flex; }
+    #stDetail .stbox { background: #fff; width: 100%; max-width: 620px; max-height: 88vh;
+      overflow: auto; border-radius: 16px 16px 0 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+    #stDetail h2 { margin: 0 20px 6px 0; font-size: 1.15rem; }
+    #stDetail .det-meta { margin: 0 0 4px; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+    #stDetail .det-net { margin: 0 0 12px; font-weight: 700; }
+    #stDetailClose { position: absolute; top: 10px; right: 10px; width: auto; margin: 0;
+      padding: 6px 12px; font-size: .9rem; }
+    #stDetail .stbox { position: relative; }
+    .stamp { border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .stamp:last-child { border-bottom: 0; }
+    .stamp-head { display: flex; align-items: baseline; gap: 10px; }
+    .stamp .when { font-variant-numeric: tabular-nums; font-weight: 700; width: 4.2rem; flex-shrink: 0; }
+    .stamp .act { flex: 1; font-weight: 650; }
+    .stamp .gps { font-size: .82rem; color: var(--muted); margin: 4px 0 0 4.2rem; overflow-wrap: anywhere; }
+    .stamp .flag-ok { color: var(--ok); font-weight: 700; }
+    .stamp .flag-far { color: #9a5b00; font-weight: 700; }
+    .stamp .flag-nogps, .stamp .flag-noaddr { font-weight: 650; }
+    .stamp .gps a { color: var(--accent); }
+    #adminFilter { margin-bottom: 10px; }
+    #adminFilter select { margin-bottom: 0; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .row > div { min-width: 0; }
+    @media (max-width: 460px) { .row { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+    .neu { border-left: 4px solid var(--accent); padding-left: 10px; margin: -4px 0 14px; }
+    .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+    .thumbs img, .thumbs .ph { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #e8edf3; }
+    .hint { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
+    #clock { margin: 12px 0 4px; }
+    .clkstate { border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: #f1f3f5; font-size: .95rem; line-height: 1.35; }
+    .clkstate b { font-size: 1.05rem; }
+    .clkstate.work { background: #e6f6ea; } .clkstate.pause { background: #fff4db; }
+    .clkgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .clkgrid button { min-height: 72px; border-radius: 14px; border: 0; font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .clkgrid button:disabled { opacity: .28; filter: grayscale(.6); }
+    #clkStart { background: #1e8e3e; } #clkPause { background: #e8a200; } #clkResume { background: #1a73e8; } #clkEnd { background: #c5221f; }
+    .clknote { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+    .clkwarn { color: #8a5300; background: #fff4db; border-radius: 10px; padding: 8px 10px; font-size: .85rem; margin-top: 8px; }
+    .clockmode #manualRow, .clockmode #submit { display: none; }
+    #forgot { position: fixed; inset: 0; background: rgba(18,32,51,.55); z-index: 60; display: none;
+      align-items: center; justify-content: center; padding: 16px; }
+    #forgot.on { display: flex; }
+    #forgot .fgbox { background: #fff; width: 100%; max-width: 420px; max-height: 90vh; overflow: auto; border-radius: 16px; padding: 20px 18px; }
+    #forgot h2 { margin: 0 0 8px; font-size: 1.3rem; }
+    #forgot p { margin: 0 0 14px; line-height: 1.4; }
+    #forgot button { display: block; width: 100%; min-height: 56px; border-radius: 14px; border: 0; margin-top: 10px;
+      font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+    #forgotYes { background: #1e8e3e; color: #fff; }
+    #forgotNo { background: #fff; color: #c5221f; border: 2px solid #c5221f; }
+    #forgotOk { background: var(--brand); color: #fff; }
+    #forgotBack { background: #fff; color: var(--brand); border: 2px solid var(--brand); }
+    #forgot button:disabled { opacity: .5; }
+    #forgotTime { width: 100%; font-size: 1.8rem; text-align: center; padding: 12px; margin: 4px 0 6px; box-sizing: border-box; }
+    #forgot .fgdate { font-weight: 700; margin: 0 0 6px; }
+    #forgot .fgerr { color: #c5221f; font-size: .9rem; min-height: 1.2em; margin: 0 0 4px; }
+    #clkManual { background: #fff4db; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; line-height: 1.35; }
+    #clkManual .linkbtn { margin-right: 14px; }
+    #nachtrag { position: fixed; inset: 0; background: rgba(18,32,51,.55); z-index: 45; display: none;
+      align-items: flex-end; justify-content: center; }
+    #nachtrag.on { display: flex; }
+    #nachtrag .ntbox { background: #fff; width: 100%; max-width: 620px; max-height: 94vh; overflow: auto; border-radius: 16px 16px 0 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+    #nachtrag h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    #nachtrag textarea { min-height: 110px; }
+    #ntErr { color: #c5221f; font-size: .9rem; min-height: 1.2em; margin: 6px 0 0; }
+    #ntProgress { margin: 6px 0 0; }
+    .ntitem { border-top: 1px solid var(--line); padding: 10px 0; }
+    .ntitem .nthead { font-weight: 700; font-size: .92rem; }
+    .ntitem .nttext { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ntitem .linkbtn { font-size: .9rem; }
+    .ntadd { margin: 12px 0 0; }
+    .stamp .flag-manual { font-weight: 700; color: #9a5b00; }
+    button.primary { display: block; width: 100%; background: var(--brand); color: #fff; border: 0; border-radius: 12px;
+      padding: 14px 16px; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+    button.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary { display: block; width: 100%; background: #fff; color: var(--brand); border: 2px solid var(--brand);
+      border-radius: 12px; padding: 12px 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .linkbtn { background: none; border: 0; color: var(--accent); padding: 0; cursor: pointer; text-decoration: underline; font-size: 0.95rem; }
+    .who { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px;
+      padding: 12px; background: #f4f7fa; border-radius: 10px; }
+    .who b { font-size: 1.15rem; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+    .tabs button { border: 2px solid var(--brand); background: #fff; color: var(--brand); border-radius: 12px;
+      padding: 10px 3px; font-weight: 700; cursor: pointer; font-size: .86rem; min-width: 0; line-height: 1.2; }
+    @media (max-width: 380px) { .tabs button { font-size: .78rem; padding: 8px 2px; } }
+    .sum { font-size: 1.1rem; font-weight: 700; margin: 6px 0 2px; }
+    .mon { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+    .mon:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+    .tabs button.on { background: var(--brand); color: #fff; }
+    .progress { display: none; margin-top: 10px; }
+    .progress.on { display: block; }
+    .bar { height: 10px; background: #dbe4ee; border-radius: 99px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+    .status { margin-top: 8px; font-size: 0.95rem; color: var(--muted); }
+    .msg { display: none; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; overflow-wrap: anywhere; }
+    .msg.on { display: block; }
+    .error { background: var(--err-bg); color: var(--err); }
+    .info { background: var(--info-bg); color: var(--info); }
+    .okcard { background: var(--ok-bg); border-color: #b7e2c7; }
+    .okcard h2 { margin: 0 0 8px; color: var(--ok); }
+    .okcard p { margin: 0 0 8px; overflow-wrap: anywhere; }
+    .hidden { display: none !important; }
+    .filter { display: flex; align-items: center; gap: 8px; margin: -4px 0 12px; color: var(--muted); font-size: .92rem; }
+    .filter input { width: auto; min-height: 0; margin: 0; }
+    .obj { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: #fff; overflow: hidden; max-width: 100%; }
+    .objhead { display: block; width: 100%; text-align: left; background: #fff; border: 0; padding: 12px; cursor: pointer; color: var(--ink); }
+    .objhead .n { font-weight: 700; overflow-wrap: anywhere; }
+    .objbody { padding: 0 12px 12px; overflow-x: hidden; }
+    .objbody a { color: var(--accent); overflow-wrap: anywhere; }
+    .folder { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+    .folder-head { display: flex; gap: 6px; align-items: stretch; }
+    .folder-btn { background: #f4f7fa; border: 0; border-radius: 8px; flex: 1; width: auto; text-align: left; padding: 10px; cursor: pointer; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; word-break: break-word; white-space: normal; line-height: 1.35; min-width: 0; }
+    .thumb-wrap { position: relative; width: 100%; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 6px; margin-top: 8px; }
+    .grid img, .grid .ph { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; background: #e8edf3; cursor: pointer; display: block; }
+    .grid .ph { display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--muted); text-align: center; padding: 4px; }
+    table.e { width: 100%; max-width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; table-layout: fixed; }
+    table.e td, table.e th { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
+    .entries { margin-top: 10px; }
+    .entry { border-top: 1px solid var(--line); padding: 10px 0; min-width: 0; }
+    .entry:first-child { border-top: 0; padding-top: 4px; }
+    .entry-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px;
+      min-width: 0; max-width: 100%; line-height: 1.45; font-weight: 650; font-size: .95rem; }
+    .entry-date { flex: 0 0 auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .entry-who { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+    .entry-meta .dim { color: var(--muted); font-weight: 500; }
+    .entry-note { margin-top: 6px; font-size: .95rem; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; line-height: 1.45; }
+    .small { font-size: .85rem; color: var(--muted); }
+    .addr-kat { font-size: .85rem; color: var(--muted); font-weight: 700; margin: 14px 0 8px; }
+    .addr-kat:first-child { margin-top: 0; }
+    .addr-item { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; background: #fff; overflow: hidden; }
+    .addr-item a { display: block; padding: 12px; color: inherit; text-decoration: none; }
+    .addr-item .n { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    .addr-item .a { color: var(--accent); font-size: .95rem; margin-top: 3px; overflow-wrap: anywhere; }
+    #viewer { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 50; flex-direction: column; touch-action: none; }
+    #viewer.on { display: flex; }
+    #viewer .vstage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
+    #viewer img { max-width: 100vw; max-height: 72vh; object-fit: contain; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+    #viewer .cap { color: #ddd; font-size: .85rem; margin-top: 4px; padding: 0 10px 8px; text-align: center; overflow-wrap: anywhere; }
+    #viewer .vcnt { position: absolute; top: 16px; left: 14px; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; z-index: 2; text-shadow: 0 1px 2px #000; }
+    #viewerClose { position: absolute; top: 12px; right: 12px; width: auto; background: #fff; border: 0; border-radius: 99px; padding: 8px 14px; font-weight: 700; z-index: 2; }
+    #viewer .vnav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 99px; background: rgba(255,255,255,.92); font-size: 1.7rem; line-height: 1; font-weight: 700; z-index: 2; color: var(--ink); padding: 0; }
+    #viewerPrev { left: 8px; }
+    #viewerNext { right: 8px; }
+    #viewer .vnav[disabled] { opacity: .28; }
+    .objrow { display: flex; align-items: stretch; }
+    .objrow .objhead { flex: 1; min-width: 0; }
+    .objrow .objplus { flex: 0 0 auto; width: 52px; margin: 8px 8px 8px 0; padding: 0; border: 0; border-radius: 12px;
+      background: var(--brand); color: #fff; font-size: 1.9rem; font-weight: 700; line-height: 1; cursor: pointer; }
+    .objhead .sub2 { font-weight: 400; color: var(--muted); font-size: .82rem; margin-top: 2px; overflow-wrap: anywhere; }
+    .sheet { position: fixed; inset: 0; background: rgba(18,32,51,.55); z-index: 46; display: none; align-items: flex-end; justify-content: center; }
+    .sheet.on { display: flex; }
+    .sheet .sbox { background: #fff; width: 100%; max-width: 620px; max-height: 94vh; overflow: auto; border-radius: 16px 16px 0 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+    .sheet h2 { margin: 0 0 4px; font-size: 1.25rem; overflow-wrap: anywhere; }
+    .sheet .det-meta, .sheet .smeta { color: var(--muted); font-size: .9rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+    .sheet button { margin-top: 8px; }
+    .sheet textarea { min-height: 150px; }
+    .serr { color: #c5221f; font-size: .9rem; min-height: 1.2em; margin: 6px 0 0; }
+    #todoPop { z-index: 48; }
+    .tdlist { margin: 0 0 10px; }
+    .tditem { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: #f9fbfd; }
+    .tdhead { font-weight: 650; overflow-wrap: anywhere; }
+    .tdtext { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin-top: 6px; }
+    .tdconf { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+    .tdconf.ok { color: var(--ok); }
+    .tdsec { margin-top: 12px; }
+    .tdsec h3 { margin: 0 0 6px; font-size: 1rem; }
+    .thumbs .dthumb { position: relative; display: block; width: 72px; height: 72px; flex: 0 0 auto; }
+    .dthumb img, .dthumb .ph { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; background: #e8edf3; display: block; }
+    .dthumb .bdg { position: absolute; right: 4px; bottom: 4px; min-width: 22px; height: 22px; border-radius: 99px; background: rgba(255,255,255,.94);
+      font-size: .8rem; line-height: 22px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.25); padding: 0 4px; }
+    .dthumb.err .bdg { background: #fdecea; color: #c5221f; cursor: pointer; }
+    #draftInfo { margin: 4px 0 10px; }
+    #newAppBanner { display: none; background: #e8f1ff; color: #0b3d91; border: 1px solid #b9d3ff; border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 14px; font-size: .92rem; }
+    #newAppBanner.on { display: block; }
+    #newAppBanner a { font-weight: 700; color: #0b3d91; overflow-wrap: anywhere; }
+    .micwrap { position: relative; }
+    .micwrap textarea { padding-right: 62px; }
+    .micwrap button.micbtn { position: absolute; right: 8px; top: 8px; width: 46px; height: 46px; min-height: 0; margin: 0; padding: 0;
+      border: 0; border-radius: 50%; background: var(--brand); color: #fff; font-size: 1.3rem; line-height: 46px; cursor: pointer; }
+    .micwrap button.micbtn.rec { background: #c5221f; animation: micpulse 1.2s infinite; }
+    @keyframes micpulse { 0% { box-shadow: 0 0 0 0 rgba(197,34,31,.5); } 70% { box-shadow: 0 0 0 12px rgba(197,34,31,0); } 100% { box-shadow: 0 0 0 0 rgba(197,34,31,0); } }
+    .michint { display: none; color: #c5221f; font-size: .85rem; font-weight: 600; margin: -8px 0 10px; }
+    .michint.on { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+            <h1>CW-App</h1>
+      <div class="top-actions">
+        <button type="button" id="langBtn" class="langbtn" aria-label="Language">
+          <span data-lang="ru">RU</span><span data-lang="de">DE</span>
+        </button>
+        <button type="button" id="userChip" class="hidden"></button>
+      </div>
+    </div>
+    <p id="tagline" data-i18n="tagline">Часы и фото с объекта</p>
+  </header>
+  <main>
+    <div id="error" class="msg error" role="alert"></div>
+    <div id="info" class="msg info" role="status"></div>
+    <div id="newAppBanner" role="note"><span data-i18n="new_app">Новая версия приложения (с микрофоном):</span> <a id="newAppLink" target="_top" rel="noopener"></a></div>
+
+    <form id="login" class="card" autocomplete="off">
+      <div id="whoKnown" class="who hidden">
+        <div><span class="sub" style="margin:0" data-i18n="worker">Сотрудник</span><b id="whoName"></b></div>
+        <button type="button" class="linkbtn" id="notMe" data-i18n="not_me">Не ты?</button>
+      </div>
+      <div id="whoSelect">
+        <label for="name" data-i18n="worker">Сотрудник</label>
+        <select id="name">
+          <option value="" data-i18n="please_choose">— выберите —</option>
+        </select>
+      </div>
+      <label for="pin" data-i18n="pin">PIN (4 цифры)</label>
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="go">
+      <button type="submit" class="primary" id="loginBtn" data-i18n="continue">Далее</button>
+    </form>
+
+    <div id="app" class="hidden">
+      <div class="tabs">
+        <button type="button" id="tabForm" class="on" data-i18n="tab_form">Новая запись</button>
+        <button type="button" id="tabStunden"><span id="tabStundenLabel">Мои часы</span></button>
+        <button type="button" id="tabArchiv" data-i18n="tab_archiv">Архив</button>
+        <button type="button" id="tabAdressen" data-i18n="tab_adressen">Адреса</button>
+      </div>
+
+      <form id="form" class="card" autocomplete="off">
+        <div class="row" id="manualRow">
+          <div>
+            <label for="datum" data-i18n="date">Дата</label>
+            <input id="datum" type="date">
+          </div>
+          <div>
+            <label for="stunden" data-i18n="hours">Чистые часы</label>
+            <span class="sub" data-i18n="hours_sub">шаг 0,25</span>
+            <input id="stunden" type="text" inputmode="decimal" data-i18n-placeholder="hours_ph" placeholder="напр. 7,5" autocomplete="off">
+          </div>
+        </div>
+
+        <label for="objekt" data-i18n="object">Объект</label>
+        <select id="objekt">
+          <option value="" data-i18n="please_choose">— выберите —</option>
+        </select>
+        <div id="addr" class="addr"></div>
+        <div id="neuBox" class="neu hidden">
+          <label for="neuName" data-i18n="new_object_name">Название объекта</label>
+          <span class="sub" data-i18n="new_object_name_sub">например фамилия клиента или фирма</span>
+          <input id="neuName" type="text" maxlength="100" autocomplete="off">
+          <label for="neuAdresse" data-i18n="address">Адрес</label>
+          <span class="sub" data-i18n="address_sub">улица, дом, город</span>
+          <input id="neuAdresse" type="text" maxlength="200" autocomplete="off" data-i18n-placeholder="address_ph" placeholder="Улица, дом, индекс, город">
+        </div>
+
+        <div id="clock" class="hidden">
+          <div id="clkState" class="clkstate"></div>
+          <div class="clkgrid">
+            <button type="button" id="clkStart" data-i18n="clk_start">Начал</button>
+            <button type="button" id="clkPause" data-i18n="clk_pause">Перерыв</button>
+            <button type="button" id="clkResume" data-i18n="clk_resume">Вернулся</button>
+            <button type="button" id="clkEnd" data-i18n="clk_end">Завершил</button>
+          </div>
+          <div id="clkWarn" class="clkwarn hidden"></div>
+          <div id="clkManual" class="hidden">
+            <div id="clkManualText"></div>
+            <div style="margin-top:6px"><button type="button" class="linkbtn" id="clkManualChange" data-i18n="forgot_change">Изменить время</button><button type="button" class="linkbtn" id="clkManualCancel" data-i18n="forgot_cancel">Отмена</button></div>
+          </div>
+          <p class="hint" id="clkEndHint" style="margin-top:10px" data-i18n="clk_end_hint">Комментарий и фото отправляются вместе с кнопкой «Завершил».</p>
+        </div>
+
+        <label for="kommentar" data-i18n="comment">Комментарий (необязательно)</label>
+        <span class="sub" data-i18n="comment_sub">что сделано</span>
+        <textarea id="kommentar" maxlength="1000" data-i18n-placeholder="comment_ph" placeholder="Краткая заметка"></textarea>
+        <p class="hint" id="kommentarHint" style="margin-top:-8px" data-i18n="dictate_hint">Можно диктовать через кнопку микрофона на клавиатуре</p>
+
+        <label for="fotos" data-i18n="photos">Фото с объекта</label>
+        <span class="sub" data-i18n="photos_sub">можно несколько</span>
+        <p class="hint" data-i18n="photos_hint">Фото уменьшаются и загружаются по одному.</p>
+        <input id="fotos" type="file" accept="image/*" multiple>
+        <div id="thumbs" class="thumbs"></div>
+        <p class="hint hidden" id="draftInfo"></p>
+
+        <button type="submit" class="primary" id="submit" data-i18n="send">Отправить</button>
+        <div id="progress" class="progress">
+          <div class="bar"><span id="bar"></span></div>
+          <div id="status" class="status"></div>
+        </div>
+      </form>
+
+      <section id="ok" class="hidden">
+        <div class="card okcard">
+          <h2 data-i18n="saved">Сохранено</h2>
+          <p id="okText"></p>
+          <button type="button" class="secondary hidden" id="okNachtrag" data-i18n="nt_open">➕ Дополнить смену</button>
+          <button type="button" class="secondary" id="again" data-i18n="new_entry">Новая запись</button>
+          <button type="button" class="secondary" id="okArchiv" data-i18n="open_archiv">Открыть архив</button>
+        </div>
+      </section>
+
+      <section id="stundenView" class="hidden">
+        <div class="card">
+          <div id="adminFilter" class="hidden">
+            <label for="stWorker" data-i18n="worker">Сотрудник</label>
+            <select id="stWorker"><option value="" data-i18n="all">Все</option></select>
+          </div>
+          <label for="stMonat" data-i18n="month">Месяц</label>
+          <div class="monthnav">
+            <button type="button" id="stPrev">‹</button>
+            <select id="stMonat"></select>
+            <button type="button" id="stNext">›</button>
+          </div>
+          <div id="stOut"></div>
+        </div>
+      </section>
+
+      <section id="archiv" class="hidden">
+        <div class="card">
+          <div class="toolbar">
+            <div class="grow">
+              <label for="suche" data-i18n="search_object">Поиск объекта</label>
+              <input id="suche" type="search" data-i18n-placeholder="search_ph" placeholder="Имя или адрес" autocomplete="off">
+            </div>
+            <button type="button" id="objAdd" class="addbtn">+</button>
+          </div>
+          <div id="objNeu" class="neu hidden">
+            <label for="objNeuName" data-i18n="new_object_name">Название объекта</label>
+            <input id="objNeuName" type="text" maxlength="100" autocomplete="off">
+            <label for="objNeuAdresse" data-i18n="address">Адрес</label>
+            <input id="objNeuAdresse" type="text" maxlength="200" autocomplete="off" data-i18n-placeholder="address_ph" placeholder="Улица, дом, индекс, город">
+            <button type="button" class="primary" id="objNeuSave" data-i18n="save">Сохранить</button>
+            <button type="button" class="secondary" id="objNeuCancel" data-i18n="cancel">Отмена</button>
+          </div>
+          <label class="filter"><input type="checkbox" id="nurFotos"> <span data-i18n="only_photos">только с фото</span></label>
+          <div id="objList"></div>
+        </div>
+      </section>
+
+      <section id="adressen" class="hidden">
+        <div class="card">
+          <div class="toolbar">
+            <div class="grow">
+              <label for="adrSuche" data-i18n="adr_search">Поиск адреса</label>
+              <input id="adrSuche" type="search" data-i18n-placeholder="adr_search_ph" placeholder="Название или адрес" autocomplete="off">
+            </div>
+            <button type="button" id="adrAdd" class="addbtn">+</button>
+          </div>
+          <div id="adrNeu" class="neu hidden">
+            <label for="adrNeuName" data-i18n="adr_name">Название</label>
+            <input id="adrNeuName" type="text" maxlength="100" autocomplete="off">
+            <label for="adrNeuAdresse" data-i18n="address">Адрес</label>
+            <input id="adrNeuAdresse" type="text" maxlength="200" autocomplete="off" data-i18n-placeholder="address_ph" placeholder="Улица, дом, индекс, город">
+            <label for="adrNeuKat" data-i18n="adr_kat">Категория</label>
+            <select id="adrNeuKat">
+              <option value="Объекты" data-i18n="adr_kat_objekte">Объекты</option>
+              <option value="Люди" data-i18n="adr_kat_leute">Люди</option>
+            </select>
+            <button type="button" class="primary" id="adrNeuSave" data-i18n="save">Сохранить</button>
+            <button type="button" class="secondary" id="adrNeuCancel" data-i18n="cancel">Отмена</button>
+          </div>
+          <div id="adrList"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="stDetail" role="dialog" aria-modal="true" aria-labelledby="stDetailTitle">
+    <div class="stbox">
+      <button type="button" id="stDetailClose" class="secondary" data-i18n="close">✕ Закрыть</button>
+      <div id="stDetailBody"></div>
+    </div>
+  </div>
+
+  <div id="nachtrag" role="dialog" aria-modal="true" aria-labelledby="ntTitle">
+    <div class="ntbox">
+      <h2 id="ntTitle" data-i18n="nt_title">Дополнение к смене</h2>
+      <p class="det-meta" id="ntMeta"></p>
+      <label for="ntText" data-i18n="nt_text">Что ещё нужно добавить?</label>
+      <textarea id="ntText" maxlength="1000" data-i18n-placeholder="nt_ph" placeholder="Напишите или продиктуйте заметку"></textarea>
+      <p class="hint" id="ntMicHint" data-i18n="dictate_hint">Можно диктовать через кнопку микрофона на клавиатуре</p>
+      <label for="ntFotos" data-i18n="nt_photos">Фото</label>
+      <span class="sub" data-i18n="nt_photos_sub">можно снять или выбрать из галереи, сколько нужно</span>
+      <input id="ntFotos" type="file" accept="image/*" multiple>
+      <div id="ntThumbs" class="thumbs"></div>
+      <div id="ntErr" role="alert"></div>
+      <div id="ntProgress" class="hint hidden"></div>
+      <button type="button" class="primary" id="ntSave" data-i18n="nt_save">Сохранить</button>
+      <button type="button" class="secondary" id="ntCancel" data-i18n="nt_cancel">Отмена</button>
+    </div>
+  </div>
+
+  <div id="forgot" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <div class="fgbox">
+      <div id="forgotAsk">
+        <h2 id="forgotTitle" data-i18n="forgot_title">Вы ещё работаете?</h2>
+        <p id="forgotText"></p>
+        <button type="button" id="forgotYes" data-i18n="forgot_yes">Да, работаю</button>
+        <button type="button" id="forgotNo" data-i18n="forgot_no">Нет, забыл завершить</button>
+      </div>
+      <div id="forgotPick" class="hidden">
+        <h2 data-i18n="forgot_pick_title">Когда вы закончили работу?</h2>
+        <p class="fgdate" id="forgotDate"></p>
+        <input type="time" id="forgotTime" step="60" aria-label="HH:MM">
+        <p class="fgerr" id="forgotErr" role="alert"></p>
+        <button type="button" id="forgotOk" data-i18n="forgot_next">Дальше</button>
+        <button type="button" id="forgotBack" data-i18n="forgot_back">Назад</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="objMenu" class="sheet" role="dialog" aria-modal="true" aria-labelledby="omTitle">
+    <div class="sbox">
+      <h2 id="omTitle"></h2>
+      <p class="smeta" id="omMeta"></p>
+      <button type="button" class="primary" id="omFoto" data-i18n="om_foto">📷 Добавить фото</button>
+      <button type="button" class="primary" id="omTodo" data-i18n="om_todo">📝 Список дел</button>
+      <button type="button" class="secondary" id="omCancel" data-i18n="cancel">Отмена</button>
+    </div>
+  </div>
+
+  <div id="objFoto" class="sheet" role="dialog" aria-modal="true" aria-labelledby="ofTitle">
+    <div class="sbox">
+      <h2 id="ofTitle" data-i18n="of_title">Добавить фото</h2>
+      <p class="smeta" id="ofMeta"></p>
+      <input id="ofFotos" type="file" accept="image/*" multiple>
+      <div id="ofThumbs" class="thumbs"></div>
+      <p class="hint" id="ofStatus"></p>
+      <button type="button" class="secondary" id="ofClose" data-i18n="close">✕ Закрыть</button>
+    </div>
+  </div>
+
+  <div id="todoForm" class="sheet" role="dialog" aria-modal="true" aria-labelledby="tfTitle">
+    <div class="sbox">
+      <h2 id="tfTitle" data-i18n="tf_title">Список дел</h2>
+      <p class="smeta" id="tfMeta"></p>
+      <label for="tfDate" data-i18n="tf_date">На какую дату</label>
+      <input id="tfDate" type="date">
+      <label for="tfText" data-i18n="tf_text">Что нужно сделать</label>
+      <textarea id="tfText" maxlength="2000" data-i18n-placeholder="tf_ph" placeholder="Каждый пункт с новой строки"></textarea>
+      <p class="hint" id="tfHint" data-i18n="dictate_hint">Можно диктовать через кнопку микрофона на клавиатуре</p>
+      <div id="tfErr" class="serr" role="alert"></div>
+      <button type="button" class="primary" id="tfSave" data-i18n="save">Сохранить</button>
+      <button type="button" class="secondary" id="tfCancel" data-i18n="cancel">Отмена</button>
+    </div>
+  </div>
+
+  <div id="todoPop" class="sheet" role="dialog" aria-modal="true" aria-labelledby="tpTitle">
+    <div class="sbox">
+      <h2 id="tpTitle" data-i18n="tp_title">Список дел</h2>
+      <div id="tpList" class="tdlist"></div>
+      <div id="tpErr" class="serr" role="alert"></div>
+      <button type="button" class="primary" id="tpOk" data-i18n="tp_ok">Со списком дел ознакомился, работаем</button>
+      <button type="button" class="secondary" id="tpLater" data-i18n="tp_later">Позже</button>
+    </div>
+  </div>
+
+  <div id="viewer" role="dialog" aria-modal="true">
+    <div id="viewerCount" class="vcnt" aria-live="polite"></div>
+    <button type="button" id="viewerClose"><span data-i18n="close">✕ Закрыть</span></button>
+    <button type="button" id="viewerPrev" class="vnav" aria-label="Предыдущее фото">‹</button>
+    <button type="button" id="viewerNext" class="vnav" aria-label="Следующее фото">›</button>
+    <div id="viewerStage" class="vstage">
+      <img id="viewerImg" alt="">
+    </div>
+    <div id="viewerCap" class="cap"></div>
+  </div>
+
+  <script>
+    var BOOT = {"ok":true,"standalone":true,"execUrl":"https://script.google.com/macros/s/AKfycbx5hA2yyS161D1cHP4Rg7KK8U9Lo5WcOj4hTo9K9T4jLaLu88_2iyR7Wl5-EbC-6edV/exec","workers":[],"heute":"","preselect":""};
+  </script>
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var NEU = '__neu__';
+      var LS_KEY = 'montage_name';
+      var LS_LANG = 'montage_lang';
+      var LOOSE_FOLDER = 'Weitere Fotos / Другие фото';
+      var LS_TOKEN = 'montage_token';
+      var STANDALONE = !!BOOT.standalone;   // v21: static page (GitHub Pages) → JSON API via fetch only
+      var session = null;
+      var useFetch = STANDALONE;
+      var objekteByName = {};
+      var currentTab = 'form';
+      var adressenList = [];
+
+      var FALLBACK_ADRESSEN = [];
+
+      var I18N = {
+        ru: {
+          tagline: 'Часы и фото с объекта',
+          clk_start: 'Начал',
+          clk_pause: 'Перерыв',
+          clk_resume: 'Вернулся',
+          clk_end: 'Завершил',
+          clk_privacy: 'При нажатии кнопки сохраняется ваше местоположение.',
+          clk_end_hint: 'Комментарий и фото отправляются вместе с кнопкой «Завершил».',
+          clk_off: 'Смена не начата. Выберите объект и нажмите «Начал».',
+          clk_work: 'Работаю с {time} · {obj}',
+          clk_pause_since: 'Перерыв с {time} · {obj}',
+          clk_net: 'Чистое время: {net} · перерывов: {n}',
+          clk_geo: 'Определяю местоположение…',
+          clk_saving: 'Сохраняю…',
+          clk_nogps: 'Местоположение не получено. Отметка сохранена, но разрешите доступ к местоположению для этого сайта (настройки браузера).',
+          clk_confirm_end: 'Завершить работу? Часы: {net}',
+          clk_tab: 'Работа',
+          nt_open: '➕ Дополнить смену',
+          nt_title: 'Дополнение к смене',
+          nt_text: 'Что ещё нужно добавить?',
+          nt_ph: 'Напишите или продиктуйте заметку',
+          nt_photos: 'Фото',
+          nt_photos_sub: 'можно снять или выбрать из галереи, сколько нужно',
+          dictate_hint: 'Можно диктовать через кнопку микрофона на клавиатуре',
+          mic_label: 'Диктовать',
+          mic_listening: 'Слушаю… Нажмите 🎤 ещё раз, чтобы остановить.',
+          mic_denied: 'Нет доступа к микрофону. Разрешите микрофон для этого сайта в настройках браузера.',
+          mic_error: 'Диктовка не сработала. Попробуйте ещё раз или микрофон на клавиатуре.',
+          new_app: 'Новая версия приложения (с микрофоном):',
+          err_session: 'Сессия истекла, войдите заново.',
+          resuming: 'Вход…',
+          om_foto: '📷 Добавить фото',
+          om_todo: '📝 Список дел',
+          of_title: 'Добавить фото',
+          of_meta: 'Объект: {obj} · папка за сегодня ({who})',
+          of_up: 'Загружаю {i} из {n}…',
+          of_done: 'Готово: загружено {n} фото.',
+          of_fail: ' Не загрузилось: {n}. {msgs}',
+          tf_title: 'Список дел',
+          tf_meta: 'Объект: {obj}',
+          tf_date: 'На какую дату',
+          tf_text: 'Что нужно сделать',
+          tf_ph: 'Каждый пункт с новой строки',
+          tf_err_text: 'Напишите, что нужно сделать.',
+          tf_err_date: 'Дата не может быть в прошлом.',
+          tf_saved: 'Список дел сохранён на {date}.',
+          tp_title: 'Список дел',
+          tp_for: 'Для {obj} {who} {date} составил список дел:',
+          tp_due: 'на {date}',
+          tp_ok: 'Со списком дел ознакомился, работаем',
+          tp_later: 'Позже',
+          tp_saving: 'Сохраняю…',
+          td_list: 'Списки дел',
+          td_open: 'Ещё не подтверждён',
+          td_conf: 'Ознакомились: {list}',
+          td_by: '{who}, {date}',
+          draft_note: 'Заметка и фото сохраняются автоматически, пока смена открыта.',
+          draft_saved: 'Фото сохранено: {n}',
+          draft_retry: 'Не загрузилось — нажмите, чтобы повторить',
+          obj_photos_n: '{n} фото',
+          nt_save: 'Сохранить',
+          nt_cancel: 'Отмена',
+          nt_err_empty: 'Добавьте текст или хотя бы одну фотографию.',
+          nt_progress: 'Сохраняю дополнение…',
+          nt_saved: 'Дополнение сохранено.',
+          nt_list: 'Дополнения к смене',
+          nt_photos_show: '📷 Показать фото ({n})',
+          forgot_title: 'Вы ещё работаете?',
+          forgot_text: 'Смена идёт уже больше 8 часов (с {time}, {obj}).',
+          forgot_yes: 'Да, работаю',
+          forgot_no: 'Нет, забыл завершить',
+          forgot_pick_title: 'Когда вы закончили работу?',
+          forgot_date: 'Дата: {date}',
+          forgot_next: 'Дальше',
+          forgot_back: 'Назад',
+          forgot_err_empty: 'Укажите время (часы:минуты).',
+          forgot_err_early: 'Время должно быть позже последней отметки ({last}) и не в будущем.',
+          forgot_manual: 'Конец смены: {when} (введено вручную) · часы: {net} → добавьте комментарий и фото, затем нажмите «Завершил».',
+          forgot_change: 'Изменить время',
+          forgot_cancel: 'Отмена',
+          worker: 'Сотрудник',
+          not_me: 'Не ты?',
+          please_choose: '— выберите —',
+          pin: 'PIN (4 цифры)',
+          continue: 'Далее',
+          checking: 'Проверка…',
+          tab_form: 'Новая запись',
+          tab_hours: 'Мои часы',
+          tab_hours_admin: 'Часы',
+          tab_archiv: 'Архив',
+          tab_adressen: 'Адреса',
+          logout: 'Выйти',
+          logout_confirm: 'Выйти?',
+          confirm_over_8: 'Вы уверены, что хотите внести более 8 часов?',
+          date: 'Дата',
+          hours: 'Чистые часы',
+          hours_sub: 'шаг 0,25',
+          hours_ph: 'напр. 7,5',
+          object: 'Объект',
+          other_object: '➕ Другой объект…',
+          no_address: 'Адрес не указан',
+          new_object_name: 'Название объекта',
+          new_object_name_sub: 'например фамилия клиента или фирма',
+          address: 'Адрес',
+          address_sub: 'улица, дом, город',
+          address_ph: 'Улица, дом, индекс, город',
+          comment: 'Комментарий (необязательно)',
+          comment_sub: 'что сделано',
+          comment_ph: 'Краткая заметка',
+          photos: 'Фото с объекта',
+          photos_sub: 'можно несколько',
+          photos_hint: 'Фото уменьшаются и загружаются по одному.',
+          send: 'Отправить',
+          saved: 'Сохранено',
+          new_entry: 'Новая запись',
+          open_archiv: 'Открыть архив',
+          all: 'Все',
+          month: 'Месяц',
+          search_object: 'Поиск объекта',
+          search_ph: 'Имя или адрес',
+          only_photos: 'только с фото',
+          close: '✕ Закрыть',
+          err_name: 'Выберите имя.',
+          err_pin_format: 'PIN — 4 цифры.',
+          err_date: 'Выберите дату.',
+          err_hours: 'Введите часы.',
+          err_object: 'Выберите объект.',
+          err_new_name: 'Введите название объекта.',
+          err_new_addr: 'Введите адрес объекта.',
+          err_photo_big: 'Фото «{name}» слишком большое (больше 10 МБ).',
+          err_save: 'Ошибка при сохранении.',
+          err_boot: 'Ошибка загрузки таблицы: {error}',
+          err_no_workers: 'Нет активных сотрудников в таблице.',
+          retrying: 'Повторная попытка соединения…',
+          no_connection: 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.',
+          saving: 'Сохранение…',
+          finishing: 'Завершение…',
+          photo_of: 'Фото {i} из {n}…',
+          ok_fail: ' — {n} фото не загружено: {msgs}',
+          sum: 'Итого: {sum} ч. · {n} записей',
+          no_entries: 'Записей нет.',
+          total: 'Всего: {sum} ч.',
+          total_all: '{month} — все',
+          loading: 'Загрузка…',
+          no_photos: 'Фото пока нет.',
+          photo_count: '{n} фото',
+          hours_short: 'ч.',
+          load_more: 'Ещё',
+          tap: 'Нажмите',
+          loading_full: 'загрузка оригинала…',
+          viewer_prev: 'Предыдущее фото',
+          viewer_next: 'Следующее фото',
+          months: ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],
+          months_short: ['янв.','февр.','марта','апр.','мая','июня','июля','авг.','сент.','окт.','нояб.','дек.'],
+          err_pin: 'Неверный PIN.',
+          err_pin_lock: 'Слишком много неверных PIN, подождите 10 минут.',
+          err_worker_missing: 'Сотрудник не найден.',
+          err_worker_inactive: 'Сотрудник не активен.',
+          err_object_missing: 'Объект не найден.',
+          err_object_inactive: 'Этот объект не активен.',
+          err_hours_required: 'Введите часы.',
+          err_hours_range: 'Часы должны быть от 0 до 14.',
+          err_hours_step: 'Часы вводите шагом 0,25 (например 7,5).',
+          err_date_invalid: 'Дата отсутствует или неверна.',
+          err_sheet_hours: 'Нет таблицы «Stunden».',
+          err_sheet_workers: 'Нет таблицы «Mitarbeiter».',
+          err_sheet_objects: 'Нет таблицы «Objekte».',
+          err_folder: 'Неверный фото-альбом.',
+          err_photo_empty: 'Фото пустое.',
+          err_photo_type: 'Этот тип файла нельзя загрузить.',
+          err_photo_read: 'Не удалось прочитать фото.',
+          err_photo_size: 'Фото слишком большое (макс. 10 МБ).',
+          err_photo_not_archiv: 'Фото не относится к архиву.',
+          err_photo_view: 'Фото слишком большое для показа.',
+          err_not_image: 'Это не изображение.',
+          err_unknown_action: 'Неизвестное действие.',
+          err_row: 'Строка не найдена.',
+          err_row_owner: 'Эта строка принадлежит другому сотруднику.',
+          more_photos: 'Другие фото',
+          drive_folder: 'Папка в Google Drive (только для руководителя)',
+          adr_search: 'Поиск адреса',
+          adr_search_ph: 'Название или адрес',
+          adr_empty: 'Адресов пока нет.',
+          adr_kat_objekte: 'Объекты',
+          adr_kat_leute: 'Люди',
+          save: 'Сохранить',
+          cancel: 'Отмена',
+          prev_month: 'Предыдущий месяц',
+          next_month: 'Следующий месяц',
+          total_label: 'Итого',
+          entry_count: '{n} записей',
+          adr_add: 'Добавить адрес',
+          adr_name: 'Название',
+          adr_kat: 'Категория',
+          obj_add: 'Добавить объект',
+          err_adr_name: 'Введите название.',
+          err_adr_addr: 'Введите адрес.',
+          det_title: 'Детали смены',
+          det_net: 'Чистые часы: {net} ч.',
+          det_none: 'нет отметок',
+          det_nogps: 'нет GPS',
+          det_noaddr: 'нет адреса объекта',
+          det_ok: '✅ {m} м',
+          det_far: '⚠️ {m} м',
+          det_acc: '±{m} м',
+          det_maps: 'Карта',
+          det_manual: 'вручную'
+        },
+        de: {
+          tagline: 'Stunden und Fotos vom Objekt',
+          clk_start: 'Begonnen',
+          clk_pause: 'Pause',
+          clk_resume: 'Zurück',
+          clk_end: 'Beendet',
+          clk_privacy: 'Beim Drücken einer Taste wird Ihr Standort gespeichert.',
+          clk_end_hint: 'Kommentar und Fotos werden mit „Beendet“ gesendet.',
+          clk_off: 'Keine Schicht offen. Objekt wählen und „Begonnen“ drücken.',
+          clk_work: 'Arbeit seit {time} · {obj}',
+          clk_pause_since: 'Pause seit {time} · {obj}',
+          clk_net: 'Netto: {net} · Pausen: {n}',
+          clk_geo: 'Standort wird ermittelt…',
+          clk_saving: 'Speichere…',
+          clk_nogps: 'Kein Standort erhalten. Stempel gespeichert – bitte Standortzugriff für diese Seite im Browser erlauben.',
+          clk_confirm_end: 'Arbeit beenden? Stunden: {net}',
+          clk_tab: 'Arbeit',
+          nt_open: '➕ Schicht ergänzen',
+          nt_title: 'Nachtrag zur Schicht',
+          nt_text: 'Was soll noch ergänzt werden?',
+          nt_ph: 'Notiz schreiben oder diktieren',
+          nt_photos: 'Fotos',
+          nt_photos_sub: 'aufnehmen oder aus der Galerie wählen, beliebig viele',
+          dictate_hint: 'Sie können über die Mikrofontaste der Tastatur diktieren',
+          mic_label: 'Diktieren',
+          mic_listening: 'Ich höre zu … Zum Stoppen 🎤 erneut tippen.',
+          mic_denied: 'Kein Mikrofonzugriff. Bitte das Mikrofon für diese Seite in den Browser-Einstellungen erlauben.',
+          mic_error: 'Diktat fehlgeschlagen. Bitte erneut versuchen oder das Tastatur-Mikrofon nutzen.',
+          new_app: 'Neue App-Version (mit Mikrofon):',
+          err_session: 'Sitzung abgelaufen, bitte neu anmelden.',
+          resuming: 'Anmeldung …',
+          om_foto: '📷 Foto hinzufügen',
+          om_todo: '📝 To-do-Liste',
+          of_title: 'Foto hinzufügen',
+          of_meta: 'Objekt: {obj} · Ordner von heute ({who})',
+          of_up: 'Lade {i} von {n} hoch…',
+          of_done: 'Fertig: {n} Foto(s) hochgeladen.',
+          of_fail: ' Fehlgeschlagen: {n}. {msgs}',
+          tf_title: 'To-do-Liste',
+          tf_meta: 'Objekt: {obj}',
+          tf_date: 'Für welches Datum',
+          tf_text: 'Was ist zu tun',
+          tf_ph: 'Jeder Punkt in einer neuen Zeile',
+          tf_err_text: 'Bitte schreiben, was zu tun ist.',
+          tf_err_date: 'Das Datum darf nicht in der Vergangenheit liegen.',
+          tf_saved: 'To-do-Liste für {date} gespeichert.',
+          tp_title: 'To-do-Liste',
+          tp_for: 'Für {obj} hat {who} am {date} eine To-do-Liste erstellt:',
+          tp_due: 'für den {date}',
+          tp_ok: 'To-do-Liste gelesen, wir arbeiten',
+          tp_later: 'Später',
+          tp_saving: 'Speichere…',
+          td_list: 'To-do-Listen',
+          td_open: 'Noch nicht bestätigt',
+          td_conf: 'Gelesen: {list}',
+          td_by: '{who}, {date}',
+          draft_note: 'Notiz und Fotos werden automatisch gespeichert, solange die Schicht offen ist.',
+          draft_saved: 'Fotos gespeichert: {n}',
+          draft_retry: 'Hochladen fehlgeschlagen — tippen zum Wiederholen',
+          obj_photos_n: '{n} Foto(s)',
+          nt_save: 'Speichern',
+          nt_cancel: 'Abbrechen',
+          nt_err_empty: 'Bitte Text oder mindestens ein Foto hinzufügen.',
+          nt_progress: 'Nachtrag wird gespeichert…',
+          nt_saved: 'Nachtrag gespeichert.',
+          nt_list: 'Nachträge zur Schicht',
+          nt_photos_show: '📷 Fotos anzeigen ({n})',
+          forgot_title: 'Arbeiten Sie noch?',
+          forgot_text: 'Die Schicht läuft seit mehr als 8 Stunden (seit {time}, {obj}).',
+          forgot_yes: 'Ja, ich arbeite',
+          forgot_no: 'Nein, vergessen zu beenden',
+          forgot_pick_title: 'Wann haben Sie aufgehört?',
+          forgot_date: 'Datum: {date}',
+          forgot_next: 'Weiter',
+          forgot_back: 'Zurück',
+          forgot_err_empty: 'Bitte Uhrzeit angeben (Std:Min).',
+          forgot_err_early: 'Die Zeit muss nach dem letzten Stempel ({last}) liegen und darf nicht in der Zukunft sein.',
+          forgot_manual: 'Schichtende: {when} (manuell eingetragen) · Stunden: {net} → Kommentar und Fotos ergänzen, dann „Beendet“ drücken.',
+          forgot_change: 'Zeit ändern',
+          forgot_cancel: 'Abbrechen',
+          worker: 'Mitarbeiter',
+          not_me: 'Nicht du?',
+          please_choose: '— bitte wählen —',
+          pin: 'PIN (4 Zahlen)',
+          continue: 'Weiter',
+          checking: 'Prüfe…',
+          tab_form: 'Neuer Eintrag',
+          tab_hours: 'Meine Stunden',
+          tab_hours_admin: 'Stunden',
+          tab_archiv: 'Archiv',
+          tab_adressen: 'Adressen',
+          logout: 'Abmelden',
+          logout_confirm: 'Abmelden?',
+          confirm_over_8: 'Sind Sie sicher, dass Sie mehr als 8 Stunden eintragen möchten?',
+          date: 'Datum',
+          hours: 'Netto-Stunden',
+          hours_sub: 'Schritt 0,25',
+          hours_ph: 'z. B. 7,5',
+          object: 'Objekt',
+          other_object: '➕ Anderes Objekt…',
+          no_address: 'Keine Adresse hinterlegt',
+          new_object_name: 'Name des Objekts',
+          new_object_name_sub: 'z. B. Kundenname oder Firma',
+          address: 'Adresse',
+          address_sub: 'Straße, Hausnummer, Ort',
+          address_ph: 'Straße Nr., PLZ Ort',
+          comment: 'Kommentar (optional)',
+          comment_sub: 'was erledigt wurde',
+          comment_ph: 'Kurze Notiz',
+          photos: 'Fotos vom Objekt',
+          photos_sub: 'mehrere möglich',
+          photos_hint: 'Fotos werden verkleinert und einzeln hochgeladen.',
+          send: 'Senden',
+          saved: 'Gespeichert',
+          new_entry: 'Neuer Eintrag',
+          open_archiv: 'Archiv öffnen',
+          all: 'Alle',
+          month: 'Monat',
+          search_object: 'Objekt suchen',
+          search_ph: 'Name oder Adresse',
+          only_photos: 'nur mit Fotos',
+          close: '✕ Schließen',
+          err_name: 'Bitte Namen wählen.',
+          err_pin_format: 'PIN muss aus 4 Zahlen bestehen.',
+          err_date: 'Bitte Datum wählen.',
+          err_hours: 'Bitte Netto-Stunden eingeben.',
+          err_object: 'Bitte Objekt wählen.',
+          err_new_name: 'Bitte Namen des neuen Objekts eingeben.',
+          err_new_addr: 'Bitte Adresse des neuen Objekts eingeben.',
+          err_photo_big: 'Foto „{name}“ ist zu groß (über 10 MB).',
+          err_save: 'Fehler beim Speichern.',
+          err_boot: 'App konnte die Tabelle nicht lesen: {error}',
+          err_no_workers: 'Keine aktiven Mitarbeiter in der Tabelle.',
+          retrying: 'Verbindung wird erneut versucht…',
+          no_connection: 'Keine Verbindung zum Server. Bitte Internet prüfen und nochmal versuchen.',
+          saving: 'Wird gespeichert…',
+          finishing: 'Abschluss…',
+          photo_of: 'Foto {i} von {n}…',
+          ok_fail: ' — {n} Foto(s) NICHT hochgeladen: {msgs}',
+          sum: 'Summe: {sum} Std. · {n} Einträge',
+          no_entries: 'Keine Einträge.',
+          total: 'Gesamt: {sum} Std.',
+          total_all: '{month} — alle',
+          loading: 'Lade…',
+          no_photos: 'Noch keine Fotos.',
+          photo_count: '{n} Fotos',
+          hours_short: 'Std.',
+          load_more: 'Mehr laden',
+          tap: 'Antippen',
+          loading_full: 'Lade Originalgröße…',
+          viewer_prev: 'Vorheriges Foto',
+          viewer_next: 'Nächstes Foto',
+          months: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+          months_short: ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'],
+          err_pin: 'PIN ist falsch.',
+          err_pin_lock: 'Zu viele falsche PINs. Bitte 10 Minuten warten.',
+          err_worker_missing: 'Mitarbeiter nicht gefunden.',
+          err_worker_inactive: 'Dieser Mitarbeiter ist nicht aktiv.',
+          err_object_missing: 'Objekt nicht gefunden.',
+          err_object_inactive: 'Dieses Objekt ist nicht aktiv.',
+          err_hours_required: 'Bitte Netto-Stunden eingeben.',
+          err_hours_range: 'Stunden müssen zwischen 0 und 14 liegen.',
+          err_hours_step: 'Stunden bitte in Schritten von 0,25 eingeben (z. B. 7,5).',
+          err_date_invalid: 'Datum fehlt oder ist ungültig.',
+          err_sheet_hours: 'Tabelle „Stunden“ fehlt.',
+          err_sheet_workers: 'Tabelle „Mitarbeiter“ fehlt.',
+          err_sheet_objects: 'Tabelle „Objekte“ fehlt.',
+          err_folder: 'Ungültiger Foto-Ordner.',
+          err_photo_empty: 'Foto ist leer.',
+          err_photo_type: 'Dateityp nicht erlaubt.',
+          err_photo_read: 'Foto konnte nicht gelesen werden.',
+          err_photo_size: 'Foto ist zu groß (max. 10 MB).',
+          err_photo_not_archiv: 'Foto gehört nicht zum Archiv.',
+          err_photo_view: 'Foto ist zu groß für die Anzeige.',
+          err_not_image: 'Keine Bilddatei.',
+          err_unknown_action: 'Unbekannte Aktion.',
+          err_row: 'Zeile fehlt.',
+          err_row_owner: 'Zeile gehört nicht zu diesem Mitarbeiter.',
+          more_photos: 'Weitere Fotos',
+          drive_folder: 'Ordner in Google Drive (nur Admin)',
+          adr_search: 'Adresse suchen',
+          adr_search_ph: 'Name oder Adresse',
+          adr_empty: 'Noch keine Adressen.',
+          adr_kat_objekte: 'Objekte',
+          adr_kat_leute: 'Personen',
+          save: 'Speichern',
+          cancel: 'Abbrechen',
+          prev_month: 'Vorheriger Monat',
+          next_month: 'Nächster Monat',
+          total_label: 'Summe',
+          entry_count: '{n} Einträge',
+          adr_add: 'Adresse hinzufügen',
+          adr_name: 'Name',
+          adr_kat: 'Kategorie',
+          obj_add: 'Objekt hinzufügen',
+          err_adr_name: 'Bitte Namen eingeben.',
+          err_adr_addr: 'Bitte Adresse eingeben.',
+          det_title: 'Schichtdetails',
+          det_net: 'Netto-Stunden: {net} Std.',
+          det_none: 'keine Stempel',
+          det_nogps: 'kein GPS',
+          det_noaddr: 'keine Objektadresse',
+          det_ok: '✅ {m} m',
+          det_far: '⚠️ {m} m',
+          det_acc: '±{m} m',
+          det_maps: 'Karte',
+          det_manual: 'manuell'
+        }
+      };
+
+      var SERVER_MSG = [
+        [/Zu viele falsche PINs/i, 'err_pin_lock'],
+        [/PIN ist falsch/i, 'err_pin'],
+        [/Mitarbeiter nicht gefunden/i, 'err_worker_missing'],
+        [/Dieser Mitarbeiter ist nicht aktiv|Сотрудник не активен/i, 'err_worker_inactive'],
+        [/Bitte Mitarbeiter wählen/i, 'err_name'],
+        [/PIN muss aus 4 Zahlen/i, 'err_pin_format'],
+        [/Objekt nicht gefunden/i, 'err_object_missing'],
+        [/Dieses Objekt ist nicht aktiv/i, 'err_object_inactive'],
+        [/Bitte Objekt wählen/i, 'err_object'],
+        [/Bitte Objekt-Namen eingeben/i, 'err_new_name'],
+        [/Bitte Netto-Stunden eingeben/i, 'err_hours_required'],
+        [/Stunden müssen zwischen 0 und 14/i, 'err_hours_range'],
+        [/Schritten von 0,25/i, 'err_hours_step'],
+        [/Datum fehlt oder ist ungültig|Datum ist ungültig/i, 'err_date_invalid'],
+        [/Tabelle „Stunden“ fehlt/i, 'err_sheet_hours'],
+        [/Tabelle „Mitarbeiter“ fehlt/i, 'err_sheet_workers'],
+        [/Tabelle „Objekte“ fehlt/i, 'err_sheet_objects'],
+        [/Ungültiger Foto-Ordner|Ordner fehlt/i, 'err_folder'],
+        [/Foto ist leer/i, 'err_photo_empty'],
+        [/Dateityp nicht erlaubt/i, 'err_photo_type'],
+        [/Foto konnte nicht gelesen/i, 'err_photo_read'],
+        [/Foto ist zu groß \(max/i, 'err_photo_size'],
+        [/Foto gehört nicht zum Archiv/i, 'err_photo_not_archiv'],
+        [/Foto ist zu groß für die Anzeige/i, 'err_photo_view'],
+        [/Keine Bilddatei/i, 'err_not_image'],
+        [/Unbekannte Aktion/i, 'err_unknown_action'],
+        [/Zeile gehört nicht/i, 'err_row_owner'],
+        [/Zeile fehlt/i, 'err_row'],
+        [/Objekt fehlt/i, 'err_object'],
+        [/Bitte Namen eingeben/i, 'err_adr_name'],
+        [/Bitte Adresse eingeben\./i, 'err_adr_addr'],
+        [/Bitte Adresse des neuen Objekts/i, 'err_new_addr']
+      ];
+
+      function lsGet(k) { try { return window.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+      function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+      function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+      var lang = lsGet(LS_LANG) === 'de' ? 'de' : 'ru';
+      function t(key, vars) {
+        var d = I18N[lang] || I18N.ru;
+        var s = (d[key] != null ? d[key] : I18N.ru[key]);
+        if (s == null) return key;
+        if (vars) Object.keys(vars).forEach(function (k) {
+          s = String(s).replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+        });
+        return s;
+      }
+      function applyI18n() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          el.textContent = t(el.getAttribute('data-i18n'));
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+        });
+        if ($('viewerPrev')) $('viewerPrev').setAttribute('aria-label', t('viewer_prev'));
+        if ($('viewerNext')) $('viewerNext').setAttribute('aria-label', t('viewer_next'));
+        var btn = $('langBtn');
+        if (btn) Array.prototype.forEach.call(btn.querySelectorAll('[data-lang]'), function (s) {
+          s.classList.toggle('on', s.getAttribute('data-lang') === lang);
+        });
+        if ($('loginBtn') && !$('loginBtn').disabled) $('loginBtn').textContent = t('continue');
+        if ($('stPrev')) $('stPrev').setAttribute('aria-label', t('prev_month'));
+        if ($('stNext')) $('stNext').setAttribute('aria-label', t('next_month'));
+        if ($('adrAdd')) $('adrAdd').setAttribute('aria-label', t('adr_add'));
+        if ($('objAdd')) $('objAdd').setAttribute('aria-label', t('obj_add'));
+        updateStundenTabLabel();
+        updateUserChip();
+        if (session) {
+          fillObjekte();
+          if (currentTab === 'stunden') { stMonateFilled = false; loadStunden(); }
+          if (currentTab === 'archiv') { archivRendered = false; renderArchiv(); }
+          if (currentTab === 'adressen') renderAdressen();
+          if (session.clock) { $('tabForm').textContent = t('clk_tab'); renderClock(); }
+        }
+      }
+      function setLang(next) {
+        lang = next === 'de' ? 'de' : 'ru';
+        lsSet(LS_LANG, lang);
+        applyI18n();
+      }
+      $('langBtn').addEventListener('click', function () { setLang(lang === 'ru' ? 'de' : 'ru'); });
+
+      function showError(msg) {
+        var el = $('error');
+        el.textContent = msg || '';
+        el.classList.toggle('on', !!msg);
+        if (msg) try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+      function showInfo(msg) { var el = $('info'); el.textContent = msg || ''; el.classList.toggle('on', !!msg); }
+      function setBusy(on, text, pct) {
+        $('submit').disabled = on;
+        $('progress').classList.toggle('on', on);
+        if (text != null) $('status').textContent = text;
+        if (typeof pct === 'number') $('bar').style.width = Math.max(0, Math.min(100, pct)) + '%';
+      }
+
+      function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+      function netError(msg) { var e = new Error(msg); e.isNet = true; return e; }
+      function isNetError(e) {
+        if (!e) return false;
+        if (e.isNet) return true;
+        var m = String(e.message || e);
+        return /HTTP 0|NetworkError|Network ?error|Failed to fetch|Load failed|network connection|timed? ?out|Zeitüberschreitung|Verbindungsfehler/i.test(m);
+      }
+      function gsrCall(fn, payload) {
+        return new Promise(function (resolve, reject) {
+          if (!(window.google && google.script && google.script.run)) return reject(netError('google.script.run fehlt'));
+          var timer = setTimeout(function () { reject(netError('timeout')); }, 120000);
+          google.script.run
+            .withSuccessHandler(function (r) { clearTimeout(timer); resolve(r); })
+            .withFailureHandler(function (err) {
+              clearTimeout(timer);
+              var e = new Error((err && err.message) || String(err) || 'Unbekannter Fehler');
+              reject(e);
+            }).rpc(fn, payload);
+        });
+      }
+      function fetchCall(fn, payload) {
+        if (!BOOT.execUrl || !window.fetch) return Promise.reject(netError('fetch nicht verfügbar'));
+        var ctl = window.AbortController ? new AbortController() : null;
+        var timer = ctl ? setTimeout(function () { ctl.abort(); }, 120000) : 0;
+        return fetch(BOOT.execUrl, {
+          method: 'POST', credentials: 'omit', redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: fn, payload: payload || {} }),
+          signal: ctl ? ctl.signal : undefined
+        }).catch(function (e) { clearTimeout(timer); throw netError(String(e && e.message || e)); })
+          .then(function (r) {
+            clearTimeout(timer);
+            if (!r.ok) throw netError('HTTP ' + r.status);
+            return r.text();
+          }).then(function (txt) {
+            var d;
+            try { d = JSON.parse(txt); } catch (e) { throw netError('Antwort unlesbar'); }
+            if (!d || d.ok === false) throw new Error((d && d.error) || 'Serverfehler');
+            return d;
+          });
+      }
+      function cleanMsg(e) {
+        return String((e && e.message) || e || '').replace(/^(Exception|Error|ScriptError):\s*/i, '');
+      }
+      function translateServer(e) {
+        var s = cleanMsg(e);
+        for (var i = 0; i < SERVER_MSG.length; i++) {
+          if (SERVER_MSG[i][0].test(s)) return t(SERVER_MSG[i][1]);
+        }
+        var parts = s.split(' / ');
+        if (parts.length === 2) return lang === 'de' ? parts[0].trim() : parts[1].trim();
+        return s;
+      }
+      function serverError(e) {
+        if (/Sitzung abgelaufen/.test(cleanMsg(e))) onSessionExpired();
+        return new Error(translateServer(e));
+      }
+      /** Same callback shape for both transports; the session token rides along in every payload. */
+      function api(fn, payload, quiet) {
+        payload = payload || {};
+        if (session && session.token && !payload.token) payload.token = session.token;
+        var first = useFetch ? fetchCall : gsrCall;
+        var second = STANDALONE ? fetchCall : (useFetch ? gsrCall : fetchCall);
+        return first(fn, payload).catch(function (e) {
+          if (!isNetError(e)) throw serverError(e);
+          if (!quiet) showInfo(t('retrying'));
+          return wait(1200).then(function () { return second(fn, payload); }).then(function (r) {
+            useFetch = (second === fetchCall);
+            if (!quiet) showInfo('');
+            return r;
+          }, function (e2) {
+            if (!quiet) showInfo('');
+            if (!isNetError(e2)) throw serverError(e2);
+            throw new Error(t('no_connection') + ' (' + cleanMsg(e) + ')');
+          });
+        });
+      }
+
+      function todayISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      }
+      function el(tag, attrs, text) {
+        var e = document.createElement(tag);
+        if (attrs) Object.keys(attrs).forEach(function (k) {
+          if (k === 'className') e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
+        });
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function mapsLink(adresse, label) {
+        return el('a', {
+          href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(adresse),
+          target: '_blank', rel: 'noopener'
+        }, '📍 ' + (label || adresse));
+      }
+      function randomId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+      function pad2(n) { n = parseInt(n, 10); return (n < 10 ? '0' : '') + n; }
+      function parseH(n) {
+        if (typeof n === 'number' && isFinite(n)) return n;
+        var v = Number(String(n == null ? '' : n).trim().replace(/\s/g, '').replace(',', '.'));
+        return isFinite(v) ? v : 0;
+      }
+      function fmtH(n) { return String(Math.round((parseH(n) || 0) * 100) / 100).replace('.', ','); }
+      function fmtD(d) {
+        var s = String(d || '').trim();
+        var m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+        if (m) return pad2(m[1]) + '.' + pad2(m[2]) + '.' + m[3];
+        m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) return m[3] + '.' + m[2] + '.' + m[1];
+        return s.replace(/\s+\d{1,2}:\d{2}(:\d{2})?$/, '');
+      }
+      function fmtDShort(d) {
+        var s = String(d || '').trim();
+        var day, mon, m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+        if (m) { day = parseInt(m[1], 10); mon = parseInt(m[2], 10); }
+        else {
+          m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (m) { day = parseInt(m[3], 10); mon = parseInt(m[2], 10); }
+        }
+        if (!day || !mon) return fmtD(d);
+        return pad2(day) + '.' + pad2(mon);
+      }
+      function monatLabel(m) {
+        var p = String(m).split('-');
+        var names = (I18N[lang] || I18N.ru).months;
+        return (names[parseInt(p[1], 10) - 1] || m) + ' ' + p[0];
+      }
+      function folderLabel(name) {
+        return (name === LOOSE_FOLDER) ? t('more_photos') : name;
+      }
+      function kategorieLabel(k) {
+        if (k === 'Объекты' || k === 'Objekte') return t('adr_kat_objekte');
+        if (k === 'Люди' || k === 'Personen' || k === 'Leute') return t('adr_kat_leute');
+        return k || '';
+      }
+
+      var workers = [];
+      function fillWorkers(list) {
+        workers = (list || []).map(function (w) { return w.name; });
+        var sel = $('name');
+        while (sel.options.length > 1) sel.removeChild(sel.options[1]);
+        workers.forEach(function (n) { sel.appendChild(el('option', { value: n }, n)); });
+      }
+      fillWorkers(BOOT.workers);
+
+      function knownName() {
+        var n = BOOT.preselect || lsGet(LS_KEY);
+        return workers.indexOf(n) >= 0 ? n : '';
+      }
+      function renderWho() {
+        var n = knownName();
+        $('whoKnown').classList.toggle('hidden', !n);
+        $('whoSelect').classList.toggle('hidden', !!n);
+        $('whoName').textContent = n;
+        if (n) $('name').value = n;
+      }
+      $('notMe').addEventListener('click', function () {
+        BOOT.preselect = '';
+        lsDel(LS_KEY);
+        $('name').value = '';
+        renderWho();
+      });
+      $('pin').addEventListener('input', function () {
+        $('pin').value = $('pin').value.replace(/\D/g, '').slice(0, 4);
+      });
+
+      $('login').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        showError('');
+        var name = knownName() || $('name').value;
+        var pin = $('pin').value.trim();
+        if (!name) return showError(t('err_name'));
+        if (!/^\d{4}$/.test(pin)) return showError(t('err_pin_format'));
+        $('loginBtn').disabled = true;
+        $('loginBtn').textContent = t('checking');
+        api('login', { name: name, pin: pin }).then(function (res) {
+          $('pin').value = '';
+          onLoggedIn(res);
+        }).catch(function (e) {
+          showError(translateServer(e));
+        }).then(function () {
+          $('loginBtn').disabled = false;
+          $('loginBtn').textContent = t('continue');
+        });
+      });
+
+      /** PIN login and token resume end here. The PIN itself is not kept: later calls carry the token. */
+      function onLoggedIn(res) {
+        session = { name: res.name, token: res.token || '', rolle: res.rolle, objekte: res.objekte || [],
+                    clock: !!res.clock, clockState: res.clockState || null,
+                    draft: res.draft || null, todos: res.todos || [] };
+        if (res.token) lsSet(LS_TOKEN, res.token);
+        adressenList = (res.adressen && res.adressen.length) ? res.adressen : FALLBACK_ADRESSEN.slice();
+        lsSet(LS_KEY, res.name);
+        startApp(res);
+      }
+      /** Reload / reopen: a stored token logs in without the PIN. */
+      function resumeSession() {
+        var tok = lsGet(LS_TOKEN);
+        if (!/^[a-f0-9]{64}$/.test(tok)) return Promise.resolve(false);
+        $('login').classList.add('hidden');
+        showInfo(t('resuming'));
+        return api('login', { token: tok }, true).then(function (res) {
+          showInfo('');
+          onLoggedIn(res);
+          return true;
+        }, function (e) {
+          showInfo('');
+          if (!session) $('login').classList.remove('hidden');
+          showError(cleanMsg(e));
+          return false;
+        });
+      }
+      function onSessionExpired() {
+        lsDel(LS_TOKEN);
+        if (session) logout(true);
+        setTimeout(function () { showError(t('err_session')); }, 0);
+      }
+
+      function logout(expired) {
+        var tok = session && session.token;
+        if (tok && !expired) api('logout', { token: tok }, true).catch(function () {});
+        lsDel(LS_TOKEN);
+        micStop();
+        session = null;
+        closeForgot();
+        closeNachtrag();
+        closeSheets();
+        resetDraftState();
+        setLastDone(0);
+        adressenList = [];
+        $('pin').value = '';
+        $('app').classList.add('hidden');
+        $('userChip').classList.add('hidden');
+        $('login').classList.remove('hidden');
+        archivRendered = false;
+        $('objList').innerHTML = '';
+        $('adrList').innerHTML = '';
+        if ($('adrNeu')) $('adrNeu').classList.add('hidden');
+        if ($('objNeu')) $('objNeu').classList.add('hidden');
+        renderWho();
+        showError('');
+      }
+      function updateUserChip() {
+        if (session) $('userChip').textContent = '👤 ' + session.name + ' · ' + t('logout');
+      }
+      function updateStundenTabLabel() {
+        var adm = session && session.rolle === 'Admin';
+        $('tabStundenLabel').textContent = t(adm ? 'tab_hours_admin' : 'tab_hours');
+      }
+      $('userChip').addEventListener('click', function () {
+        if (confirm(t('logout_confirm'))) logout();
+      });
+
+      function startApp(res) {
+        $('login').classList.add('hidden');
+        $('app').classList.remove('hidden');
+        updateUserChip();
+        $('userChip').classList.remove('hidden');
+        $('datum').value = res.heute || BOOT.heute || todayISO();
+        var adm = session.rolle === 'Admin';
+        updateStundenTabLabel();
+        $('adminFilter').classList.toggle('hidden', !adm);
+        stMonateFilled = false;
+        $('stOut').innerHTML = '';
+        fillObjekte();
+        $('form').classList.toggle('clockmode', !!session.clock);
+        $('clock').classList.toggle('hidden', !session.clock);
+        $('tabForm').textContent = session.clock ? t('clk_tab') : t('tab_form');
+        if (session.clock) renderClock();
+        showTab('form');
+        checkForgot();
+        onDraftSessionStart();
+        maybeShowTodosOnOpen();
+      }
+
+      function fillObjekte() {
+        if (!session) return;
+        var sel = $('objekt');
+        var keep = sel.value;
+        sel.innerHTML = '';
+        objekteByName = {};
+        sel.appendChild(el('option', { value: '' }, t('please_choose')));
+        session.objekte.forEach(function (o) {
+          objekteByName[o.name] = o;
+          sel.appendChild(el('option', { value: o.name }, o.adresse ? (o.name + ' — ' + o.adresse) : o.name));
+        });
+        sel.appendChild(el('option', { value: NEU }, t('other_object')));
+        if (keep && (keep === NEU || objekteByName[keep])) sel.value = keep;
+        updateObjektInfo();
+      }
+
+      function showTab(which) {
+        currentTab = which;
+        $('tabForm').classList.toggle('on', which === 'form');
+        $('tabArchiv').classList.toggle('on', which === 'archiv');
+        $('tabStunden').classList.toggle('on', which === 'stunden');
+        $('tabAdressen').classList.toggle('on', which === 'adressen');
+        $('stundenView').classList.toggle('hidden', which !== 'stunden');
+        if (which === 'stunden') loadStunden();
+        $('form').classList.toggle('hidden', which !== 'form');
+        $('ok').classList.toggle('hidden', which !== 'ok');
+        $('archiv').classList.toggle('hidden', which !== 'archiv');
+        $('adressen').classList.toggle('hidden', which !== 'adressen');
+        if (which === 'archiv') renderArchiv();
+        if (which === 'adressen') renderAdressen();
+        if (which === 'form' && session && session.clock) renderClock();
+        showError('');
+      }
+      $('tabForm').addEventListener('click', function () { setBusy(false, '', 0); showTab('form'); refreshClock(); });
+      $('tabArchiv').addEventListener('click', function () { showTab('archiv'); });
+      $('tabStunden').addEventListener('click', function () { showTab('stunden'); });
+      $('tabAdressen').addEventListener('click', function () { showTab('adressen'); });
+      $('okArchiv').addEventListener('click', function () { showTab('archiv'); });
+
+      function updateObjektInfo() {
+        var v = $('objekt').value;
+        $('neuBox').classList.toggle('hidden', v !== NEU);
+        var o = objekteByName[v];
+        if (!o) { $('addr').textContent = ''; return; }
+        $('addr').textContent = '';
+        if (o.adresse) $('addr').appendChild(mapsLink(o.adresse));
+        else $('addr').textContent = t('no_address');
+      }
+      $('objekt').addEventListener('change', function () {
+        updateObjektInfo();
+        if ($('objekt').value === NEU) $('neuName').focus();
+        else maybeShowTodosForSelection();
+      });
+
+      $('fotos').addEventListener('change', function () {
+        if (draftActive()) return onDraftPicks();
+        var box = $('thumbs');
+        box.innerHTML = '';
+        Array.prototype.forEach.call($('fotos').files || [], function (file) {
+          var img = el('img', { alt: file.name });
+          img.onerror = function () { var ph = el('div', { className: 'ph' }, 'Foto'); img.replaceWith(ph); };
+          img.src = URL.createObjectURL(file);
+          box.appendChild(img);
+        });
+      });
+
+      function readAsDataURL(blob) {
+        return new Promise(function (resolve, reject) {
+          var r = new FileReader();
+          r.onload = function () { resolve(String(r.result || '')); };
+          r.onerror = function () { reject(new Error('Datei konnte nicht gelesen werden.')); };
+          r.readAsDataURL(blob);
+        });
+      }
+      function guessMime(file) {
+        var typ = String(file.type || '').toLowerCase();
+        if (typ) return typ === 'image/jpg' ? 'image/jpeg' : typ;
+        var ext = String(file.name || '').split('.').pop().toLowerCase();
+        return ({ heic: 'image/heic', heif: 'image/heif', png: 'image/png', webp: 'image/webp', gif: 'image/gif' })[ext] || 'image/jpeg';
+      }
+      function compressImage(file) {
+        return new Promise(function (resolve, reject) {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          var done = false;
+          var finish = function (fn, val) { if (done) return; done = true; clearTimeout(timer); URL.revokeObjectURL(url); fn(val); };
+          var timer = setTimeout(function () { finish(reject, new Error('timeout')); }, 25000);
+          img.onload = function () {
+            try {
+              var max = 1600, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+              if (!w || !h) return finish(reject, new Error('leer'));
+              if (w > max || h > max) { var s = max / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+              var c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              var ctx = c.getContext('2d');
+              ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              var data = c.toDataURL('image/jpeg', 0.7);
+              c.width = c.height = 0;
+              if (data.indexOf('data:image/jpeg') !== 0 || data.length < 2000) return finish(reject, new Error('canvas'));
+              finish(resolve, data);
+            } catch (e) { finish(reject, e); }
+          };
+          img.onerror = function () { finish(reject, new Error('decode')); };
+          img.src = url;
+        });
+      }
+      function preparePhoto(file) {
+        return compressImage(file).then(function (dataUrl) {
+          return { b64: dataUrl.substring(dataUrl.indexOf(',') + 1), mime: 'image/jpeg' };
+        }).catch(function () {
+          if (file.size > 10 * 1024 * 1024) {
+            throw new Error(t('err_photo_big', { name: file.name }));
+          }
+          return readAsDataURL(file).then(function (d) {
+            return { b64: d.substring(d.indexOf(',') + 1), mime: guessMime(file) };
+          });
+        });
+      }
+
+      $('form').addEventListener('submit', function (ev) {
+        micStop();
+        ev.preventDefault();
+        if (!session) return logout();
+        if (session.clock) return;
+        showError('');
+        var datum = $('datum').value;
+        var stunden = $('stunden').value.trim();
+        var objektSel = $('objekt').value;
+        var kommentar = $('kommentar').value;
+        var files = Array.prototype.slice.call($('fotos').files || []);
+        var neu = null;
+
+        if (!datum) return showError(t('err_date'));
+        if (stunden === '') return showError(t('err_hours'));
+        if (!objektSel) return showError(t('err_object'));
+        if (objektSel === NEU) {
+          neu = { name: $('neuName').value.trim(), adresse: $('neuAdresse').value.trim() };
+          if (neu.name.length < 2) return showError(t('err_new_name'));
+          if (!neu.adresse) return showError(t('err_new_addr'));
+        }
+
+        var name = session.name, pin = session.pin;
+        var hoursNum = Number(String(stunden).replace(',', '.'));
+        var started, uploaded = 0, failed = 0, failMsgs = [];
+        var confirmedOver = false;
+
+        function doSave() {
+        setBusy(true, t('saving'), 4);
+        api('startBericht', {
+          name: name, pin: pin, datum: datum, stunden: stunden, kommentar: kommentar,
+          objekt: neu ? '' : objektSel, neuesObjekt: neu, fotoAnzahl: files.length, clientId: randomId(),
+          confirmed: confirmedOver
+        }).then(function (res) {
+          started = res;
+          if (res.neuesObjekt) {
+            session.objekte.push({ name: res.objekt.name, adresse: res.objekt.adresse, kunde: '', fotos: true });
+            session.objekte.sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); });
+          }
+          var chain = Promise.resolve();
+          files.forEach(function (file, i) {
+            chain = chain.then(function () {
+              setBusy(true, t('photo_of', { i: i + 1, n: files.length }),
+                8 + Math.round((i / Math.max(files.length, 1)) * 84));
+              return preparePhoto(file).then(function (ph) {
+                return api('uploadFoto', {
+                  name: name, pin: pin, folderId: started.folderId, rowNumber: started.rowNumber,
+                  datum: datum, index: i + 1, dataBase64: ph.b64, mimeType: ph.mime
+                });
+              }).then(function () { uploaded++; }, function (e) { failed++; failMsgs.push((i + 1) + ': ' + translateServer(e)); });
+            });
+          });
+          return chain;
+        }).then(function () {
+          setBusy(true, t('finishing'), 95);
+          return api('finishBericht', { name: name, pin: pin, rowNumber: started.rowNumber, photoCount: uploaded, failed: failed });
+        }).then(function () {
+          setBusy(false, '', 100);
+          var o = started.objekt || {};
+          var line = name + ' · ' + fmtD(datum) + ' · ' + o.name + (o.adresse ? ' (' + o.adresse + ')' : '') +
+            ' · ' + stunden + ' ' + t('hours_short') + ' · ' + t('photo_count', { n: uploaded });
+          if (failed) line += t('ok_fail', { n: failed, msgs: failMsgs.join('; ') });
+          $('okText').textContent = line;
+          setLastDone(started.rowNumber, datum, o.name);
+          if (uploaded && objekteByName[o.name]) objekteByName[o.name].fotos = true;
+          archivRendered = false;
+          $('form').reset();
+          $('thumbs').innerHTML = '';
+          $('datum').value = datum;
+          fillObjekte();
+          showTab('ok');
+        }).catch(function (err) {
+          setBusy(false, '', 0);
+          showError(translateServer(err) || t('err_save'));
+        });
+        }
+
+        setBusy(true, t('checking'), 2);
+        api('checkDayTotal', { name: name, pin: pin, datum: datum }).then(function (res) {
+          setBusy(false, '', 0);
+          var existing = parseH(res && res.total);
+          var next = Math.round((existing + (isFinite(hoursNum) ? hoursNum : 0)) * 100) / 100;
+          if (isFinite(hoursNum) && next > 8) {
+            if (!confirm(t('confirm_over_8'))) return;
+            confirmedOver = true;
+          }
+          doSave();
+        }).catch(function (err) {
+          setBusy(false, '', 0);
+          showError(translateServer(err) || t('err_save'));
+        });
+      });
+
+
+      /* ---------- Stempeluhr: Начал → (Перерыв → Вернулся)* → Завершил ---------- */
+      var CLK_BTN = { start: 'clkStart', pause: 'clkPause', resume: 'clkResume', end: 'clkEnd' };
+      var clockBusy = false;
+      function applyClockState(cs) {
+        if (!session || !cs) return;
+        cs._recv = Date.now();
+        session.clockState = cs;
+      }
+      function clkNow(cs) { return (cs.serverNow || Date.now()) + (Date.now() - (cs._recv || Date.now())); }
+      function clkTime(ms) {
+        var d = new Date(ms), opt = { timeZone: 'Europe/Berlin' };
+        var day = d.toLocaleDateString('de-DE', Object.assign({ day: '2-digit', month: '2-digit' }, opt));
+        var today = new Date().toLocaleDateString('de-DE', Object.assign({ day: '2-digit', month: '2-digit' }, opt));
+        var hm = d.toLocaleTimeString('de-DE', Object.assign({ hour: '2-digit', minute: '2-digit' }, opt));
+        return day === today ? hm : day + ' ' + hm;
+      }
+      function clkNetMs(cs, endMs) {
+        if (!cs || !cs.startMs) return 0;
+        var now = endMs || clkNow(cs);
+        var ms = now - cs.startMs - (cs.pauseMs || 0) - (cs.pauseStart ? now - cs.pauseStart : 0);
+        return Math.max(0, ms);
+      }
+      function fmtDur(ms) {
+        var m = Math.floor(ms / 60000);
+        return Math.floor(m / 60) + ':' + pad2(m % 60) + ' ' + t('hours_short');
+      }
+      function renderClock() {
+        if (!session || !session.clock) return;
+        var cs = session.clockState || { status: 'off', next: ['start'] };
+        if (!cs._recv) cs._recv = Date.now();
+        var next = session.manualEnd && cs.status !== 'off' ? ['end'] : (cs.next || []);
+        renderManualBanner(cs);
+        Object.keys(CLK_BTN).forEach(function (k) { $(CLK_BTN[k]).disabled = clockBusy || next.indexOf(k) < 0; });
+        var open = cs.status !== 'off';
+        var sel = $('objekt');
+        if (open && cs.objekt) {
+          if (!Array.prototype.some.call(sel.options, function (o) { return o.value === cs.objekt; })) {
+            sel.insertBefore(el('option', { value: cs.objekt }, cs.objekt), sel.options[1] || null);
+          }
+          sel.value = cs.objekt;
+          updateObjektInfo();
+        }
+        sel.disabled = open || clockBusy;
+        var box = $('clkState');
+        box.className = 'clkstate ' + cs.status;
+        box.innerHTML = '';
+        if (!open) { box.textContent = t('clk_off'); return; }
+        var head = cs.status === 'pause'
+          ? t('clk_pause_since', { time: clkTime(cs.pauseStart), obj: cs.objekt })
+          : t('clk_work', { time: clkTime(cs.startMs), obj: cs.objekt });
+        box.appendChild(el('b', null, head));
+        box.appendChild(el('div', { id: 'clkNet' }, t('clk_net', { net: fmtDur(clkNetMs(cs)), n: cs.pausen || 0 })));
+      }
+      setInterval(function () {
+        var cs = session && session.clock && session.clockState;
+        if (cs && cs.status !== 'off' && $('clkNet')) $('clkNet').textContent = t('clk_net', { net: fmtDur(clkNetMs(cs)), n: cs.pausen || 0 });
+      }, 20000);
+
+      /* GPS is stored silently: no «определяю местоположение» / «kein GPS» texts for the worker.
+       * If the browser already denied access, skip getCurrentPosition so it does not prompt again
+       * in this session. permissions.query is used when available (may be missing in an iframe). */
+      var geoDenied = false;
+      function getGeo() {
+        return new Promise(function (resolve) {
+          if (geoDenied) return resolve({ err: 'denied' });
+          var geo = navigator.geolocation;
+          if (!geo || !geo.getCurrentPosition) return resolve({ err: 'unsupported' });
+          var done = false;
+          var finish = function (v) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            if (v && v.err === 'denied') geoDenied = true;
+            resolve(v);
+          };
+          var timer = setTimeout(function () { finish({ err: 'timeout' }); }, 17000);
+          var ask = function () {
+            try {
+              geo.getCurrentPosition(function (p) {
+                finish({ geo: { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy } });
+              }, function (e) {
+                finish({ err: e && e.code === 1 ? 'denied' : (e && e.code === 3 ? 'timeout' : 'unavailable') });
+              }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+            } catch (e) { finish({ err: 'unavailable' }); }
+          };
+          var perms = navigator.permissions;
+          if (perms && typeof perms.query === 'function') {
+            var q;
+            try { q = perms.query({ name: 'geolocation' }); } catch (e) { q = null; }
+            if (q && typeof q.then === 'function') {
+              q.then(function (st) {
+                if (st && st.state === 'denied') { geoDenied = true; finish({ err: 'denied' }); }
+                else ask();
+              }, function () { ask(); });
+              return;
+            }
+          }
+          ask();
+        });
+      }
+
+      function refreshClock() {
+        if (!session || !session.clock) return Promise.resolve();
+        return api('getClockState', { name: session.name, pin: session.pin }).then(function (res) {
+          if (res && res.clockState) applyClockState(res.clockState);
+          renderClock();
+          checkForgot();
+        }, function () {});
+      }
+
+      function clockPress(code) {
+        if (!session || !session.clock || clockBusy) return;
+        showError('');
+        var cs = session.clockState || { status: 'off', next: ['start'] };
+        var allowed = session.manualEnd && cs.status !== 'off' ? ['end'] : (cs.next || []);
+        if (allowed.indexOf(code) < 0) return;
+        var payload = { name: session.name, pin: session.pin, aktion: code, clientId: randomId() };
+        if (code === 'start') {
+          var objektSel = $('objekt').value;
+          if (!objektSel) return showError(t('err_object'));
+          if (objektSel === NEU) {
+            var neu = { name: $('neuName').value.trim(), adresse: $('neuAdresse').value.trim() };
+            if (neu.name.length < 2) return showError(t('err_new_name'));
+            if (!neu.adresse) return showError(t('err_new_addr'));
+            payload.neuesObjekt = neu;
+          } else payload.objekt = objektSel;
+        }
+        if (code === 'start' && session.rolle !== 'Admin' && !session.todoGateOff) {
+          // Unconfirmed to-dos for this object (due today / overdue) must be read first. A network error never blocks «Начал».
+          var gateObj = payload.objekt || '';
+          clockBusy = true; renderClock();
+          return api('getDueTodos', { name: session.name, pin: session.pin, objekt: gateObj }, true).then(function (r) {
+            return (r && r.todos) || [];
+          }, function () { return []; }).then(function (list) {
+            clockBusy = false; renderClock();
+            if (!list.length) { session.todoGateOff = true; clockPress('start'); session.todoGateOff = false; return; }
+            showTodoPopup(list, { objekt: gateObj, onConfirmed: function () { clockPress('start'); } });
+          });
+        }
+        var manual = code === 'end' && session.manualEnd ? session.manualEnd : null;   // «забыл завершить»
+        if (manual) payload.manualEnd = manual.hm;
+        if (code === 'end' && !confirm(t('clk_confirm_end', { net: fmtDur(clkNetMs(cs, manual && manual.ms)) }))) return;
+        clockBusy = true;
+        renderClock();
+        setBusy(true, t('clk_saving'), 3);
+        (manual ? Promise.resolve({}) : getGeo()).then(function (g) {
+          payload.geo = g.geo || null;
+          payload.geoErr = g.err || '';
+          setBusy(true, t('clk_saving'), 6);
+          if (code === 'end') return finishShift(payload);
+          return api('stempel', payload).then(function (res) {
+            applyClockState(res.clockState);
+            onShiftStarted();
+            if (res.neuesObjekt && res.objekt) {
+              session.objekte.push({ name: res.objekt.name, adresse: res.objekt.adresse, kunde: '', fotos: false });
+              session.objekte.sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); });
+              fillObjekte();
+              $('neuName').value = ''; $('neuAdresse').value = '';
+            }
+            setBusy(false, '', 0);
+          });
+        }).catch(function (err) {
+          setBusy(false, '', 0);
+          showError(translateServer(err) || t('err_save'));
+          return refreshClock();
+        }).then(function () {
+          clockBusy = false;
+          renderClock();
+        });
+      }
+      Object.keys(CLK_BTN).forEach(function (k) {
+        $(CLK_BTN[k]).addEventListener('click', function () { clockPress(k); });
+      });
+
+      /* ---------- «Вы ещё работаете?» (смена открыта > 8 ч) ---------- */
+      var forgotAsking = false;
+      function fgDay(ms) {
+        return new Date(ms).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }).replace(/\.$/, '');
+      }
+      /** HH:MM → end time in ms: shift day, else the next day (after midnight); null if not after the last press / in the future. */
+      function resolveManualEndClient(cs, hm) {
+        var m = /^(\d{1,2}):(\d{2})$/.exec(String(hm || '').trim());
+        if (!m) return { err: 'empty' };
+        var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+        if (h > 23 || mi > 59) return { err: 'empty' };
+        var s0 = new Date(cs.startMs), last = cs.lastMs || cs.startMs, now = clkNow(cs), cand = 0, k;
+        for (k = 0; k < 4; k++) {
+          cand = new Date(s0.getFullYear(), s0.getMonth(), s0.getDate() + k, h, mi, 0).getTime();
+          if (cand > last) break;
+        }
+        if (!(cand > last) || cand > now) return { err: 'early' };
+        return { ms: cand, hm: pad2(h) + ':' + pad2(mi) };
+      }
+      function showForgotStep(step) {
+        $('forgotAsk').classList.toggle('hidden', step !== 'ask');
+        $('forgotPick').classList.toggle('hidden', step !== 'pick');
+      }
+      function openForgot() {
+        var cs = session && session.clockState;
+        if (!cs) return;
+        $('forgotText').textContent = t('forgot_text', { time: clkTime(cs.startMs), obj: cs.objekt || '' });
+        $('forgotYes').disabled = false; $('forgotNo').disabled = false;
+        showForgotStep('ask');
+        $('forgot').classList.add('on');
+      }
+      function closeForgot() {
+        $('forgot').classList.remove('on');
+        $('forgotErr').textContent = '';
+      }
+      /** Open the question when the server says the open shift is > 8 h (and no manual end is pending). */
+      function checkForgot() {
+        var cs = session && session.clock && session.clockState;
+        if (!cs || cs.status === 'off' || !cs.forgot) {
+          if ($('forgot').classList.contains('on')) closeForgot();   // answered/finished on another phone
+          if (cs && cs.status === 'off' && session) session.manualEnd = null;
+          renderManualBanner(cs);
+          return;
+        }
+        if (session.manualEnd || clockBusy || $('forgot').classList.contains('on')) return;
+        openForgot();
+      }
+      function renderManualBanner(cs) {
+        var me = session && session.manualEnd;
+        var box = $('clkManual');
+        if (!me || !cs || cs.status === 'off') { box.classList.add('hidden'); return; }
+        box.classList.remove('hidden');
+        $('clkManualText').textContent = t('forgot_manual', { when: fgDay(me.ms) + ' ' + me.hm, net: fmtDur(clkNetMs(cs, me.ms)) });
+      }
+      function openForgotPick() {
+        var cs = session.clockState;
+        $('forgotErr').textContent = '';
+        $('forgotTime').value = '';
+        $('forgotDate').textContent = t('forgot_date', { date: fgDay(cs.startMs) });
+        showForgotStep('pick');
+        $('forgot').classList.add('on');
+        try { $('forgotTime').focus(); } catch (e) {}
+      }
+      function submitForgotTime() {
+        var cs = session && session.clockState;
+        if (!cs) return;
+        var r = resolveManualEndClient(cs, $('forgotTime').value);
+        if (r.err === 'empty') { $('forgotErr').textContent = t('forgot_err_empty'); return; }
+        if (r.err) { $('forgotErr').textContent = t('forgot_err_early', { last: clkTime(cs.lastMs || cs.startMs) }); return; }
+        session.manualEnd = { hm: r.hm, ms: r.ms };
+        closeForgot();
+        renderClock();
+      }
+      $('forgotYes').addEventListener('click', function () {
+        if (!session) return;
+        $('forgotYes').disabled = true; $('forgotNo').disabled = true;
+        setBusy(true, t('clk_saving'), 3);
+        getGeo().then(function (g) {
+          setBusy(true, t('clk_saving'), 6);
+          return api('confirmStillWorking', {
+            name: session.name, pin: session.pin, clientId: randomId(),
+            geo: g.geo || null, geoErr: g.err || ''
+          });
+        }).then(function (res) {
+          if (res && res.clockState) applyClockState(res.clockState);
+          closeForgot();
+          setBusy(false, '', 0);
+          renderClock();
+        }).catch(function (e) {
+          closeForgot();
+          setBusy(false, '', 0);
+          showError(translateServer(e));
+        });
+      });
+      $('forgotNo').addEventListener('click', openForgotPick);
+      $('forgotBack').addEventListener('click', function () { showForgotStep('ask'); });
+      $('forgotOk').addEventListener('click', submitForgotTime);
+      $('forgotTime').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitForgotTime(); } });
+      $('clkManualChange').addEventListener('click', function () { if (session && session.clockState) openForgotPick(); });
+      $('clkManualCancel').addEventListener('click', function () {
+        if (session) session.manualEnd = null;
+        renderClock();
+        checkForgot();
+      });
+      // re-check while the app stays open (every 3 min) and when it comes back to the foreground
+      setInterval(function () {
+        if (session && session.clock && !document.hidden) refreshClock();
+      }, 180000);
+      function onForeground() {
+        if (session && session.clock) refreshClock().then(function () { onDraftResume(); });
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { micStop(); draftFlush(); return; }
+        onForeground();
+      });
+      window.addEventListener('pagehide', function () { draftFlush(); });
+      window.addEventListener('pageshow', function (ev) { if (ev && ev.persisted) onForeground(); });   // back from bfcache
+
+      /** «Завершил»: server computes the hours, writes the Stunden row; then photos as before. */
+      function finishShift(payload) {
+        micStop();
+        var name = session.name, pin = session.pin;
+        var started, uploaded = 0, failed = 0, failMsgs = [], files = [];
+        payload.stempel = true;
+        payload.kommentar = $('kommentar').value;
+        // photos picked during the shift are already on the server; wait for running uploads, resend only the failed ones
+        return draftQueue.then(function () {
+          files = draftEntries.filter(function (e) { return e.state !== 'done' && e.file; }).map(function (e) { return e.file; });
+          Array.prototype.forEach.call($('fotos').files || [], function (f) {   // picked without a change event
+            if (!draftEntries.some(function (e) { return e.file === f; })) files.push(f);
+          });
+          payload.fotoAnzahl = files.length;
+          return api('startBericht', payload);
+        }).then(function (res) {
+          started = res;
+          if (res.clockState) applyClockState(res.clockState);
+          var chain = Promise.resolve();
+          files.forEach(function (file, i) {
+            chain = chain.then(function () {
+              setBusy(true, t('photo_of', { i: i + 1, n: files.length }),
+                8 + Math.round((i / Math.max(files.length, 1)) * 84));
+              return preparePhoto(file).then(function (ph) {
+                return api('uploadFoto', {
+                  name: name, pin: pin, folderId: started.folderId, rowNumber: started.rowNumber,
+                  datum: started.datum, index: i + 1, dataBase64: ph.b64, mimeType: ph.mime
+                });
+              }).then(function () { uploaded++; }, function (e) { failed++; failMsgs.push((i + 1) + ': ' + translateServer(e)); });
+            });
+          });
+          return chain;
+        }).then(function () {
+          setBusy(true, t('finishing'), 95);
+          var already = parseInt(started.draftPhotos, 10) || 0;
+          started._total = already + uploaded;
+          return api('finishBericht', { name: name, pin: pin, rowNumber: started.rowNumber, photoCount: already + uploaded, failed: failed });
+        }).then(function () {
+          setBusy(false, '', 100);
+          var o = started.objekt || {};
+          var line = name + ' · ' + fmtD(started.datum) + ' · ' + o.name + (o.adresse ? ' (' + o.adresse + ')' : '') +
+            ' · ' + fmtH(started.stunden) + ' ' + t('hours_short') + ' · ' + t('photo_count', { n: started._total });
+          if (failed) line += t('ok_fail', { n: failed, msgs: failMsgs.join('; ') });
+          $('okText').textContent = line;
+          setLastDone(started.rowNumber, started.datum, o.name);
+          if (started._total && objekteByName[o.name]) objekteByName[o.name].fotos = true;
+          archivRendered = false;
+          $('form').reset();
+          $('thumbs').innerHTML = '';
+          resetDraftState(true);
+          session.manualEnd = null;
+          clockBusy = false;
+          fillObjekte();
+          showTab('ok');
+        });
+      }
+
+      $('again').addEventListener('click', function () {
+        setLastDone(0);
+        setBusy(false, '', 0);
+        showTab('form');
+      });
+
+      /* ---------- Nachtrag: Text (auch diktiert) + Fotos zu einer beendeten Schicht ---------- */
+      var lastDone = null;
+      function setLastDone(row, datum, objekt) {
+        lastDone = row ? { row: row, datum: datum, objekt: objekt } : null;
+        $('okNachtrag').classList.toggle('hidden', !lastDone);
+      }
+      $('okNachtrag').addEventListener('click', function () { if (lastDone) openNachtrag(lastDone); });
+
+      var ntState = { row: 0, busy: false };
+      function openNachtrag(info) {
+        if (!session || !info || !info.row) return;
+        ntState = { row: info.row, busy: false, datum: info.datum, objekt: info.objekt };
+        $('ntMeta').textContent = fmtD(info.datum) + ' · ' + (info.objekt || '');
+        $('ntText').value = '';
+        $('ntFotos').value = '';
+        $('ntThumbs').innerHTML = '';
+        $('ntErr').textContent = '';
+        $('ntProgress').classList.add('hidden');
+        $('ntSave').disabled = false; $('ntCancel').disabled = false;
+        $('nachtrag').classList.add('on');
+      }
+      function closeNachtrag() {
+        micStop();
+        $('nachtrag').classList.remove('on');
+      }
+      $('ntFotos').addEventListener('change', function () {
+        var box = $('ntThumbs');
+        box.innerHTML = '';
+        Array.prototype.forEach.call($('ntFotos').files || [], function (file) {
+          var img = el('img', { alt: file.name });
+          img.onerror = function () { var ph = el('div', { className: 'ph' }, 'Foto'); img.replaceWith(ph); };
+          img.src = URL.createObjectURL(file);
+          box.appendChild(img);
+        });
+      });
+      $('ntCancel').addEventListener('click', function () { if (!ntState.busy) closeNachtrag(); });
+      $('ntSave').addEventListener('click', function () {
+        if (!session || ntState.busy) return;
+        var text = $('ntText').value.trim();
+        var files = Array.prototype.slice.call($('ntFotos').files || []);
+        $('ntErr').textContent = '';
+        if (!text && !files.length) { $('ntErr').textContent = t('nt_err_empty'); return; }
+        var name = session.name, pin = session.pin, row = ntState.row;
+        var started, uploaded = 0, failed = 0, failMsgs = [];
+        ntState.busy = true;
+        $('ntSave').disabled = true; $('ntCancel').disabled = true;
+        $('ntProgress').classList.remove('hidden');
+        $('ntProgress').textContent = t('nt_progress');
+        api('startNachtrag', { name: name, pin: pin, row: row, kommentar: text, fotoAnzahl: files.length, clientId: randomId() }).then(function (res) {
+          started = res;
+          var chain = Promise.resolve();
+          files.forEach(function (file, i) {
+            chain = chain.then(function () {
+              $('ntProgress').textContent = t('photo_of', { i: i + 1, n: files.length });
+              return preparePhoto(file).then(function (ph) {
+                return api('uploadFoto', {
+                  name: name, pin: pin, folderId: started.folderId, rowNumber: row, nachtragRow: started.nachtragRow,
+                  datum: started.datum, index: i + 1, dataBase64: ph.b64, mimeType: ph.mime
+                });
+              }).then(function () { uploaded++; }, function (e) { failed++; failMsgs.push((i + 1) + ': ' + translateServer(e)); });
+            });
+          });
+          return chain;
+        }).then(function () {
+          return api('finishNachtrag', { name: name, pin: pin, nachtragRow: started.nachtragRow, photoCount: uploaded, failed: failed });
+        }).then(function () {
+          ntState.busy = false;
+          closeNachtrag();
+          archivRendered = false;
+          showInfo(failed ? t('nt_saved') + t('ok_fail', { n: failed, msgs: failMsgs.join('; ') }) : t('nt_saved'));
+          setTimeout(function () { showInfo(''); }, 6000);
+          if ($('stDetail').classList.contains('on')) openStundenDetail({ row: row });
+        }).catch(function (err) {
+          ntState.busy = false;
+          $('ntSave').disabled = false; $('ntCancel').disabled = false;
+          $('ntProgress').classList.add('hidden');
+          $('ntErr').textContent = translateServer(err) || t('err_save');
+        });
+      });
+
+      /** Additions + «add» button inside the shift details (own shifts ≤ 7 days). */
+      function renderNachtraege(body, res) {
+        var list = res.nachtraege || [];
+        if (list.length) {
+          var box = el('div', { className: 'ntlist' });
+          box.appendChild(el('h3', { style: 'margin:12px 0 0;font-size:1rem' }, t('nt_list')));
+          list.forEach(function (n) {
+            var item = el('div', { className: 'ntitem' });
+            item.appendChild(el('div', { className: 'nthead' }, n.zeit || ''));
+            if (n.kommentar) item.appendChild(el('div', { className: 'nttext' }, n.kommentar));
+            if (n.fotos > 0) {
+              var btn = el('button', { type: 'button', className: 'linkbtn' }, t('nt_photos_show', { n: n.fotos }));
+              var grid = el('div', { className: 'grid hidden' });
+              var more = el('button', { type: 'button', className: 'secondary hidden' }, t('load_more'));
+              var offset = 0, started = false, pics = [];
+              var page = function () {
+                more.classList.add('hidden');
+                var ph = grid.appendChild(el('div', { className: 'ph' }, t('loading')));
+                api('getNachtragFotos', { name: session.name, pin: session.pin, nachtragRow: n.nr, offset: offset }).then(function (r) {
+                  ph.remove();
+                  r.fotos.forEach(function (pic) {
+                    var idx = pics.length;
+                    pics.push(pic);
+                    var node;
+                    if (pic.thumb) { node = el('img', { alt: pic.name, loading: 'lazy' }); node.src = pic.thumb; }
+                    else node = el('div', { className: 'ph' }, '🖼 ' + t('tap'));
+                    node.addEventListener('click', function () { openViewer(pics, idx, null); });
+                    grid.appendChild(node);
+                  });
+                  offset += r.fotos.length;
+                  more.classList.toggle('hidden', !r.more);
+                }).catch(function (e) { ph.textContent = translateServer(e); });
+              };
+              btn.addEventListener('click', function () {
+                grid.classList.toggle('hidden');
+                if (!started && !grid.classList.contains('hidden')) { started = true; page(); }
+              });
+              more.addEventListener('click', page);
+              item.appendChild(btn); item.appendChild(grid); item.appendChild(more);
+            }
+            box.appendChild(item);
+          });
+          body.appendChild(box);
+        }
+        if (res.canAdd) {
+          var add = el('button', { type: 'button', className: 'secondary ntadd', id: 'stAddNachtrag' }, t('nt_open'));
+          add.addEventListener('click', function () { openNachtrag({ row: res.row, datum: res.datum, objekt: res.objekt }); });
+          body.appendChild(add);
+        }
+      }
+
+      var stMonateFilled = false;
+      function renderEntryCard(date, who, note) {
+        var item = el('div', { className: 'entry' });
+        var meta = el('div', { className: 'entry-meta' });
+        if (date) meta.appendChild(el('span', { className: 'entry-date' }, date));
+        if (who) meta.appendChild(el('span', { className: 'entry-who' }, who));
+        item.appendChild(meta);
+        if (note) item.appendChild(el('div', { className: 'entry-note' }, note));
+        return item;
+      }
+      function renderHoursTable(g) {
+        var table = el('table', { className: 'htab' });
+        var thead = document.createElement('thead');
+        var hr = document.createElement('tr');
+        hr.appendChild(el('th', { className: 'd' }, t('date')));
+        hr.appendChild(el('th', { className: 'o' }, t('object')));
+        hr.appendChild(el('th', { className: 'h' }, t('hours_short')));
+        thead.appendChild(hr);
+        table.appendChild(thead);
+        var tb = document.createElement('tbody');
+        (g.eintraege || []).forEach(function (e) {
+          var tr = document.createElement('tr');
+          if (e.row) {
+            tr.className = 'clickable';
+            tr.setAttribute('tabindex', '0');
+            tr.addEventListener('click', function () { openStundenDetail(e); });
+            tr.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openStundenDetail(e); }
+            });
+          }
+          tr.appendChild(el('td', { className: 'd' }, fmtDShort(e.datum)));
+          var tdO = el('td', { className: 'o' }, e.objekt || '');
+          if (e.objekt) tdO.setAttribute('title', e.objekt);
+          tr.appendChild(tdO);
+          tr.appendChild(el('td', { className: 'h' }, fmtH(e.stunden)));
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        var tf = document.createElement('tfoot');
+        var trf = el('tr', { className: 'sum' });
+        trf.appendChild(el('td', { className: 'd' }, t('total_label')));
+        trf.appendChild(el('td', { className: 'o' }, t('entry_count', { n: g.tage || 0 })));
+        trf.appendChild(el('td', { className: 'h' }, fmtH(g.summe) + ' ' + t('hours_short')));
+        tf.appendChild(trf);
+        table.appendChild(tf);
+        return table;
+      }
+      function fillStundenFilters(res) {
+        var ms = $('stMonat');
+        var keep = ms.value;
+        ms.innerHTML = '';
+        (res.monate || []).forEach(function (m) { ms.appendChild(el('option', { value: m }, monatLabel(m))); });
+        if (keep && (res.monate || []).indexOf(keep) >= 0) ms.value = keep;
+        else ms.value = res.monat;
+        if (res.admin) {
+          var ws = $('stWorker');
+          var wkeep = ws.value;
+          ws.innerHTML = '';
+          ws.appendChild(el('option', { value: '' }, t('all')));
+          (res.workers || []).forEach(function (n) { ws.appendChild(el('option', { value: n }, n)); });
+          if (wkeep && (res.workers || []).indexOf(wkeep) >= 0) ws.value = wkeep;
+          else ws.value = res.worker || '';
+        }
+        stMonateFilled = true;
+        updateMonthNav();
+      }
+      function updateMonthNav() {
+        var ms = $('stMonat');
+        var i = ms.selectedIndex;
+        $('stPrev').disabled = (i < 0 || i >= ms.options.length - 1);
+        $('stNext').disabled = (i <= 0);
+      }
+      function loadStunden() {
+        if (!session) return;
+        var out = $('stOut');
+        out.innerHTML = '';
+        out.appendChild(el('p', { className: 'small' }, t('loading')));
+        var req = { name: session.name, pin: session.pin };
+        if (stMonateFilled) {
+          req.monat = $('stMonat').value;
+          if (session.rolle === 'Admin') req.worker = $('stWorker').value;
+        }
+        api('getStunden', req).then(function (res) {
+          out.innerHTML = '';
+          fillStundenFilters(res);
+          if (res.admin && !res.worker && res.gruppen.length > 1) {
+            out.appendChild(el('div', { className: 'sum' }, t('total', { sum: fmtH(res.gesamt) })));
+            res.gruppen.forEach(function (g) {
+              var box = el('div', { className: 'mon' });
+              box.appendChild(el('div', { className: 'st-worker' }, g.worker));
+              box.appendChild(renderHoursTable(g));
+              out.appendChild(box);
+            });
+          } else if (!res.gruppen.length) {
+            out.appendChild(el('p', { className: 'small' }, t('no_entries')));
+          } else {
+            res.gruppen.forEach(function (g) {
+              var box = el('div', { className: 'mon' });
+              if (res.admin) box.appendChild(el('div', { className: 'st-worker' }, g.worker));
+              box.appendChild(renderHoursTable(g));
+              out.appendChild(box);
+            });
+          }
+        }).catch(function (e) { out.innerHTML = ''; out.appendChild(el('p', { className: 'small' }, translateServer(e))); });
+      }
+      function closeStundenDetail() {
+        $('stDetail').classList.remove('on');
+        $('stDetailBody').innerHTML = '';
+      }
+      function openStundenDetail(e) {
+        if (!session || !e || !e.row) return;
+        var body = $('stDetailBody');
+        body.innerHTML = '';
+        body.appendChild(el('p', { className: 'small' }, t('loading')));
+        $('stDetail').classList.add('on');
+        api('getStundenDetail', { name: session.name, pin: session.pin, row: e.row }).then(function (res) {
+          renderStundenDetail(res);
+        }).catch(function (err) {
+          body.innerHTML = '';
+          body.appendChild(el('p', { className: 'small' }, translateServer(err)));
+        });
+      }
+      function renderStundenDetail(res) {
+        var body = $('stDetailBody');
+        body.innerHTML = '';
+        body.appendChild(el('h2', { id: 'stDetailTitle' }, t('det_title')));
+        var meta = fmtD(res.datum) + ' · ' + (res.objekt || '');
+        if (res.worker && session && session.rolle === 'Admin') meta += ' · ' + res.worker;
+        body.appendChild(el('p', { className: 'det-meta' }, meta));
+        body.appendChild(el('p', { className: 'det-net' }, t('det_net', { net: fmtH(res.stunden) })));
+        renderNachtraege(body, res);
+        if (!res.hatStempel || !(res.stempel || []).length) {
+          body.appendChild(el('p', { className: 'small' }, t('det_none')));
+          return;
+        }
+        var showGps = !!(res.admin && session && session.rolle === 'Admin');
+        (res.stempel || []).forEach(function (s) {
+          var row = el('div', { className: 'stamp' });
+          var head = el('div', { className: 'stamp-head' });
+          head.appendChild(el('span', { className: 'when' }, s.zeit || ''));
+          head.appendChild(el('span', { className: 'act' }, s.aktion || ''));
+          row.appendChild(head);
+          if (showGps) {
+            var gps = el('div', { className: 'gps' });
+            if (s.flag === 'manual') {
+              gps.appendChild(el('span', { className: 'flag-manual' }, '✎ ' + t('det_manual')));
+            } else if (s.flag === 'nogps') {
+              gps.appendChild(el('span', { className: 'flag-nogps' }, t('det_nogps')));
+            } else {
+              if (s.flag === 'ok') gps.appendChild(el('span', { className: 'flag-ok' }, t('det_ok', { m: s.distM })));
+              else if (s.flag === 'far') gps.appendChild(el('span', { className: 'flag-far' }, t('det_far', { m: s.distM })));
+              else if (s.flag === 'noaddr') gps.appendChild(el('span', { className: 'flag-noaddr' }, t('det_noaddr')));
+              if (s.lat != null && s.lng != null) {
+                if (gps.childNodes.length) gps.appendChild(document.createTextNode(' · '));
+                gps.appendChild(el('span', { className: 'coords' }, s.lat + ', ' + s.lng));
+                if (s.acc != null && s.acc !== '') {
+                  gps.appendChild(document.createTextNode(' · ' + t('det_acc', { m: s.acc })));
+                }
+                if (s.maps) {
+                  gps.appendChild(document.createTextNode(' · '));
+                  gps.appendChild(el('a', { href: s.maps, target: '_blank', rel: 'noopener' }, t('det_maps')));
+                }
+              }
+            }
+            row.appendChild(gps);
+          }
+          body.appendChild(row);
+        });
+      }
+      $('stDetailClose').addEventListener('click', closeStundenDetail);
+      $('stDetail').addEventListener('click', function (e) { if (e.target === $('stDetail')) closeStundenDetail(); });
+      $('stWorker').addEventListener('change', loadStunden);
+      $('stMonat').addEventListener('change', function () { updateMonthNav(); loadStunden(); });
+      $('stPrev').addEventListener('click', function () {
+        var ms = $('stMonat');
+        if (ms.selectedIndex < ms.options.length - 1) { ms.selectedIndex += 1; loadStunden(); }
+      });
+      $('stNext').addEventListener('click', function () {
+        var ms = $('stMonat');
+        if (ms.selectedIndex > 0) { ms.selectedIndex -= 1; loadStunden(); }
+      });
+
+      var archivRendered = false;
+      var archivCache = {};            // object name → {at, res}: day folders + hours + to-dos (5 min)
+      var ARCHIV_TTL = 5 * 60 * 1000;
+      /* The object list comes with the login (names, address, photo total — sheets only). An object's day
+       * folders are fetched when it is expanded, a day's thumbnails when the day is opened; both are cached. */
+      function renderArchiv() {
+        if (archivRendered || !session) return applyFilter();
+        archivRendered = true;
+        archivCache = {};
+        var list = $('objList');
+        list.innerHTML = '';
+        session.objekte.forEach(function (o) {
+          var box = el('div', { className: 'obj' });
+          box.dataset.search = (o.name + ' ' + (o.adresse || '') + ' ' + (o.kunde || '')).toLowerCase();
+          box.dataset.fotos = o.fotos ? '1' : '';
+          var row = el('div', { className: 'objrow' });
+          var head = el('button', { type: 'button', className: 'objhead' });
+          head.appendChild(el('div', { className: 'n' }, (o.fotos ? '📷 ' : '') + o.name));
+          var sub = [];
+          if (o.adresse) sub.push(o.adresse);
+          if (Number(o.fotoAnzahl) > 0) sub.push(t('obj_photos_n', { n: o.fotoAnzahl }));
+          if (sub.length) head.appendChild(el('div', { className: 'sub2' }, sub.join(' · ')));
+          var plus = el('button', { type: 'button', className: 'objplus' }, '+');
+          plus.setAttribute('aria-label', t('om_todo') + ' / ' + t('om_foto'));
+          var body = el('div', { className: 'objbody hidden' });
+          row.appendChild(head); row.appendChild(plus);
+          box.appendChild(row);
+          box.appendChild(body);
+          var loaded = false;
+          head.addEventListener('click', function () {
+            body.classList.toggle('hidden');
+            if (!loaded && !body.classList.contains('hidden')) { loaded = true; loadObjekt(o, body); }
+          });
+          plus.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            openObjMenu(o, function () {          // data of this object changed → refetch when shown
+              delete archivCache[o.name];
+              if (loaded && !body.classList.contains('hidden')) loadObjekt(o, body);
+              else loaded = false;
+            });
+          });
+          list.appendChild(box);
+        });
+        applyFilter();
+      }
+      function applyFilter() {
+        var q = $('suche').value.trim().toLowerCase();
+        var nur = $('nurFotos').checked;
+        Array.prototype.forEach.call($('objList').children, function (b) {
+          var show = (!q || b.dataset.search.indexOf(q) >= 0) && (!nur || b.dataset.fotos);
+          b.classList.toggle('hidden', !show);
+        });
+      }
+      $('suche').addEventListener('input', applyFilter);
+      $('nurFotos').addEventListener('change', applyFilter);
+
+      function getObjektData(o) {
+        var c = archivCache[o.name];
+        if (c && Date.now() - c.at < ARCHIV_TTL) return Promise.resolve(c.res);
+        return api('getObjektArchiv', { name: session.name, pin: session.pin, objekt: o.name }).then(function (res) {
+          archivCache[o.name] = { at: Date.now(), res: res };
+          return res;
+        });
+      }
+      function renderTodoSection(body, todos) {
+        if (!todos || !todos.length) return;
+        var sec = el('div', { className: 'tdsec', id: 'tdsec' });
+        sec.appendChild(el('h3', null, '📝 ' + t('td_list')));
+        todos.forEach(function (td) {
+          var it = el('div', { className: 'tditem' });
+          it.appendChild(el('div', { className: 'tdhead' }, t('tp_for', { obj: td.objekt, who: td.von, date: fmtDShort(td.erstellt) }) + ' ' + t('tp_due', { date: fmtDShort(td.datum) })));
+          it.appendChild(el('div', { className: 'tdtext' }, td.text));
+          var conf = td.bestaetigt || [];
+          if (conf.length) {
+            var list = conf.map(function (c) { return t('td_by', { who: c.name, date: fmtDShort(c.zeit) + ' ' + String(c.zeit || '').substring(11, 16) }); }).join('; ');
+            it.appendChild(el('div', { className: 'tdconf ok' }, '✓ ' + t('td_conf', { list: list })));
+          } else {
+            it.appendChild(el('div', { className: 'tdconf' }, t('td_open')));
+          }
+          sec.appendChild(it);
+        });
+        body.appendChild(sec);
+      }
+      function loadObjekt(o, body) {
+        body.innerHTML = '';
+        if (o.adresse) body.appendChild(el('div', null)).appendChild(mapsLink(o.adresse));
+        if (o.link) {
+          var a = el('a', { href: o.link, target: '_blank', rel: 'noopener' }, '📁 ' + t('drive_folder'));
+          body.appendChild(el('div', { className: 'small' })).appendChild(a);
+        }
+        var st = body.appendChild(el('div', { className: 'small' }, t('loading')));
+        getObjektData(o).then(function (res) {
+          st.remove();
+          renderTodoSection(body, res.todos);
+          if (!res.ordner.length) body.appendChild(el('p', { className: 'small' }, t('no_photos')));
+          res.ordner.forEach(function (f) {
+            f.objekt = o.name;
+            var fd = el('div', { className: 'folder' });
+            var head = el('div', { className: 'folder-head' });
+            var btn = el('button', { type: 'button', className: 'folder-btn' }, '📅 ' + folderLabel(f.name));
+            head.appendChild(btn);
+            var grid = el('div', { className: 'grid hidden' });
+            var more = el('button', { type: 'button', className: 'secondary hidden' }, t('load_more'));
+            fd.appendChild(head); fd.appendChild(grid); fd.appendChild(more);
+            var offset = 0, started = false, pics = [];
+            function page() {
+              more.classList.add('hidden');
+              var ph = grid.appendChild(el('div', { className: 'ph' }, t('loading')));
+              api('getFolderFotos', { name: session.name, pin: session.pin, folderId: f.id, offset: offset }).then(function (r) {
+                ph.remove();
+                btn.textContent = '📅 ' + folderLabel(f.name) + ' · ' + t('photo_count', { n: r.total });
+                r.fotos.forEach(function (pic) {
+                  var idx = pics.length;
+                  pics.push(pic);
+                  var node;
+                  if (pic.thumb) { node = el('img', { alt: pic.name, loading: 'lazy' }); node.src = pic.thumb; }
+                  else node = el('div', { className: 'ph' }, '🖼 ' + t('tap'));
+                  node.addEventListener('click', function () { openViewer(pics, idx, f); });
+                  var wrap = el('div', { className: 'thumb-wrap' });
+                  wrap.appendChild(node);
+                  grid.appendChild(wrap);
+                });
+                offset += r.fotos.length;
+                more.classList.toggle('hidden', !r.more);
+                if (viewerState.folder && viewerState.folder.id === f.id) viewerState.list = pics;
+              }).catch(function (e) { ph.textContent = translateServer(e); });
+            }
+            btn.addEventListener('click', function () {
+              grid.classList.toggle('hidden');
+              if (!started && !grid.classList.contains('hidden')) { started = true; page(); }
+            });
+            more.addEventListener('click', page);
+            body.appendChild(fd);
+          });
+          if (res.eintraege.length) {
+            var list = el('div', { className: 'entries' });
+            var sum = 0;
+            res.eintraege.forEach(function (e) {
+              var who = [e.name, fmtH(e.stunden) + ' ' + t('hours_short')];
+              if (Number(e.fotos) > 0) who.push(t('photo_count', { n: e.fotos }));
+              list.appendChild(renderEntryCard(fmtD(e.datum), who.join(' · '), e.kommentar));
+              sum += parseH(e.stunden);
+            });
+            body.appendChild(list);
+            body.appendChild(el('p', { className: 'small' }, t('sum', { sum: fmtH(sum), n: res.eintraege.length })));
+          }
+        }).catch(function (e) { st.textContent = translateServer(e); });
+      }
+
+      function renderAdressen() {
+        var list = $('adrList');
+        list.innerHTML = '';
+        var items = (adressenList && adressenList.length) ? adressenList : FALLBACK_ADRESSEN;
+        var q = $('adrSuche').value.trim().toLowerCase();
+        var groups = [];
+        var seen = {};
+        items.forEach(function (a) {
+          var hay = ((a.name || '') + ' ' + (a.adresse || '') + ' ' + (a.kategorie || '')).toLowerCase();
+          if (q && hay.indexOf(q) < 0) return;
+          var k = a.kategorie || '';
+          if (!seen[k]) { seen[k] = []; groups.push(k); }
+          seen[k].push(a);
+        });
+        if (!groups.length) {
+          list.appendChild(el('p', { className: 'small' }, t('adr_empty')));
+          return;
+        }
+        groups.forEach(function (k) {
+          if (k) list.appendChild(el('div', { className: 'addr-kat' }, kategorieLabel(k)));
+          seen[k].forEach(function (a) {
+            var box = el('div', { className: 'addr-item' });
+            var link = mapsLink(a.adresse, a.name);
+            link.textContent = '';
+            link.appendChild(el('div', { className: 'n' }, a.name));
+            link.appendChild(el('div', { className: 'a' }, '📍 ' + a.adresse));
+            box.appendChild(link);
+            list.appendChild(box);
+          });
+        });
+      }
+      $('adrSuche').addEventListener('input', renderAdressen);
+      function toggleAdrNeu(show) {
+        $('adrNeu').classList.toggle('hidden', !show);
+        if (show) {
+          $('adrNeuName').value = '';
+          $('adrNeuAdresse').value = '';
+          $('adrNeuKat').value = 'Объекты';
+          $('adrNeuName').focus();
+        }
+      }
+      $('adrAdd').addEventListener('click', function () { toggleAdrNeu($('adrNeu').classList.contains('hidden')); });
+      $('adrNeuCancel').addEventListener('click', function () { toggleAdrNeu(false); });
+      $('adrNeuSave').addEventListener('click', function () {
+        if (!session) return;
+        var n = $('adrNeuName').value.trim(), a = $('adrNeuAdresse').value.trim();
+        if (n.length < 2) return showError(t('err_adr_name'));
+        if (!a) return showError(t('err_adr_addr'));
+        showError('');
+        $('adrNeuSave').disabled = true;
+        api('addHaeufigeAdresse', {
+          name: session.name, pin: session.pin, adrName: n, adrAdresse: a, adrKategorie: $('adrNeuKat').value
+        }).then(function (res) {
+          if (res.adressen) adressenList = res.adressen;
+          toggleAdrNeu(false);
+          renderAdressen();
+        }).catch(function (e) { showError(translateServer(e) || t('err_save')); })
+          .then(function () { $('adrNeuSave').disabled = false; });
+      });
+      function toggleObjNeu(show) {
+        $('objNeu').classList.toggle('hidden', !show);
+        if (show) {
+          $('objNeuName').value = '';
+          $('objNeuAdresse').value = '';
+          $('objNeuName').focus();
+        }
+      }
+      $('objAdd').addEventListener('click', function () { toggleObjNeu($('objNeu').classList.contains('hidden')); });
+      $('objNeuCancel').addEventListener('click', function () { toggleObjNeu(false); });
+      $('objNeuSave').addEventListener('click', function () {
+        if (!session) return;
+        var n = $('objNeuName').value.trim(), a = $('objNeuAdresse').value.trim();
+        if (n.length < 2) return showError(t('err_new_name'));
+        if (!a) return showError(t('err_new_addr'));
+        showError('');
+        $('objNeuSave').disabled = true;
+        api('addObjekt', { name: session.name, pin: session.pin, objektName: n, adresse: a }).then(function (res) {
+          if (res.objekte) session.objekte = res.objekte;
+          toggleObjNeu(false);
+          archivRendered = false;
+          $('objList').innerHTML = '';
+          renderArchiv();
+          fillObjekte();
+        }).catch(function (e) { showError(translateServer(e) || t('err_save')); })
+          .then(function () { $('objNeuSave').disabled = false; });
+      });
+
+      function isAdminSession() { return !!(session && session.rolle === 'Admin'); }
+      function viewerNavIndex_(i, delta, n) {
+        i = parseInt(i, 10); delta = parseInt(delta, 10); n = parseInt(n, 10);
+        if (!isFinite(n) || n <= 0) return 0;
+        if (!isFinite(i)) i = 0;
+        if (!isFinite(delta)) delta = 0;
+        var j = i + delta;
+        if (j < 0) return 0;
+        if (j >= n) return n - 1;
+        return j;
+      }
+      function viewerSwipeGesture_(dx, dy, threshold) {
+        threshold = Number(threshold);
+        if (!isFinite(threshold) || threshold <= 0) threshold = 50;
+        dx = Number(dx); dy = Number(dy);
+        if (!isFinite(dx) || !isFinite(dy)) return '';
+        if (Math.abs(dx) < threshold && Math.abs(dy) < threshold) return '';
+        if (Math.abs(dy) > Math.abs(dx) && dy > 0) return 'close';
+        if (Math.abs(dx) >= Math.abs(dy)) return dx < 0 ? 'next' : 'prev';
+        return '';
+      }
+
+      var viewerState = { list: [], index: 0, folder: null, cache: {} };
+      var swipeStart = null;
+
+      function showViewerPic(i, fromCacheOnly) {
+        var list = viewerState.list || [];
+        i = viewerNavIndex_(i, 0, list.length);
+        viewerState.index = i;
+        var pic = list[i];
+        if (!pic) return;
+        $('viewerCount').textContent = (i + 1) + ' / ' + list.length;
+        $('viewerPrev').disabled = (i <= 0);
+        $('viewerNext').disabled = (i >= list.length - 1);
+        var wanted = pic.id;
+        $('viewer').dataset.id = wanted;
+        var cached = viewerState.cache[wanted];
+        if (cached) {
+          $('viewerImg').src = cached;
+          $('viewerCap').textContent = pic.name;
+        } else {
+          $('viewerImg').src = pic.thumb || '';
+          $('viewerCap').textContent = pic.name + ' · ' + t('loading_full');
+          if (!fromCacheOnly) loadViewerFoto(pic);
+        }
+        if (!fromCacheOnly) {
+          if (list[i - 1] && !viewerState.cache[list[i - 1].id]) loadViewerFoto(list[i - 1], true);
+          if (list[i + 1] && !viewerState.cache[list[i + 1].id]) loadViewerFoto(list[i + 1], true);
+        }
+      }
+      function loadViewerFoto(pic, silent) {
+        if (!pic || viewerState.cache[pic.id]) return;
+        api('getFoto', { name: session.name, pin: session.pin, fileId: pic.id }).then(function (r) {
+          viewerState.cache[pic.id] = r.data;
+          if ($('viewer').dataset.id === pic.id) {
+            $('viewerImg').src = r.data;
+            $('viewerCap').textContent = pic.name;
+          }
+        }).catch(function (e) {
+          if (!silent && $('viewer').dataset.id === pic.id) {
+            $('viewerCap').textContent = pic.name + ' · ' + translateServer(e);
+          }
+        });
+      }
+      function openViewer(list, index, folder) {
+        viewerState.list = list || [];
+        viewerState.folder = folder || null;
+        viewerState.index = index || 0;
+        $('viewer').classList.add('on');
+        showViewerPic(viewerState.index);
+      }
+      function closeViewer() {
+        $('viewer').classList.remove('on');
+        $('viewer').dataset.id = '';
+        $('viewerImg').src = '';
+        $('viewerCount').textContent = '';
+        viewerState.list = [];
+        viewerState.folder = null;
+      }
+      function viewerStep(delta) {
+        if (!$('viewer').classList.contains('on')) return;
+        var n = (viewerState.list || []).length;
+        var next = viewerNavIndex_(viewerState.index, delta, n);
+        if (next === viewerState.index) return;
+        showViewerPic(next);
+      }
+      function onViewerKey(e) {
+        if ($('nachtrag').classList.contains('on') && !$('viewer').classList.contains('on')) {
+          if (e.key === 'Escape' && !ntState.busy) { e.preventDefault(); closeNachtrag(); }
+          return;
+        }
+        if ($('stDetail').classList.contains('on')) {
+          if (e.key === 'Escape') { e.preventDefault(); closeStundenDetail(); }
+          return;
+        }
+        if (!$('viewer').classList.contains('on')) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); viewerStep(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); viewerStep(-1); }
+        else if (e.key === 'Escape') { e.preventDefault(); closeViewer(); }
+      }
+      if (typeof window !== 'undefined') {
+        window.viewerNavIndex_ = viewerNavIndex_;
+        window.viewerSwipeGesture_ = viewerSwipeGesture_;
+      }
+      document.addEventListener('keydown', onViewerKey);
+      $('viewerClose').addEventListener('click', closeViewer);
+      $('viewerPrev').addEventListener('click', function (e) { e.stopPropagation(); viewerStep(-1); });
+      $('viewerNext').addEventListener('click', function (e) { e.stopPropagation(); viewerStep(1); });
+      $('viewer').addEventListener('click', function (e) { if (e.target === $('viewer')) closeViewer(); });
+      $('viewerStage').addEventListener('touchstart', function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        swipeStart = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+      }, { passive: true });
+      $('viewerStage').addEventListener('touchend', function (e) {
+        if (!swipeStart || !e.changedTouches || !e.changedTouches[0]) return;
+        var t = e.changedTouches[0];
+        var g = viewerSwipeGesture_(t.clientX - swipeStart.x, t.clientY - swipeStart.y, 50);
+        swipeStart = null;
+        if (g === 'next') viewerStep(1);
+        else if (g === 'prev') viewerStep(-1);
+        else if (g === 'close') closeViewer();
+      }, { passive: true });
+
+
+      /* ---------- Entwurf der offenen Schicht: Notiz + Fotos überleben Reload / Prozess-Kill ----------
+       * Root cause of the lost drafts: text and picked photos only lived in the page (textarea + File objects),
+       * and the PIN-session only in JS memory. When the phone discards the page after the screen was off
+       * (the Apps Script iframe reloads), everything typed/picked is gone — only the clock (server side) survives.
+       * Now: text → localStorage on every input (key: user + shift) AND the server (saveDraft: debounce, blur,
+       * every 30 s, when hidden); photos → uploaded at once into the shift's Drive folder (uploadDraftFoto),
+       * thumbnails come back from the server after a reload (getDraftFotos), «Завершил» just counts them. */
+      var draftEntries = [];            // photos picked on this page: {id, file, url, state: wait|up|done|err}
+      var draftServer = [];             // photos the server already holds for the open shift: {cid, name, thumb}
+      var draftQueue = Promise.resolve();
+      var draftSent = '';               // last text the server confirmed
+      var draftTimer = null, draftSaving = false;
+
+      function shiftStart() {
+        var cs = session && session.clockState;
+        return cs && cs.status !== 'off' ? cs.startMs : 0;
+      }
+      function draftActive() { return !!(session && session.clock && shiftStart()); }
+      function draftKeyPrefix() { return 'cwdraft:' + (session ? session.name : '') + ':'; }
+      function draftKey() { return draftKeyPrefix() + shiftStart(); }
+      function lsDelPrefix(prefix) {
+        try {
+          var ls = window.localStorage, del = [], i;
+          for (i = 0; i < ls.length; i++) { var k = ls.key(i); if (k && k.indexOf(prefix) === 0) del.push(k); }
+          del.forEach(function (k) { ls.removeItem(k); });
+        } catch (e) {}
+      }
+      function draftSaveLocal() {
+        if (!draftActive()) return;
+        var v = $('kommentar').value;
+        if (v) lsSet(draftKey(), JSON.stringify({ t: v, at: Date.now() })); else lsDel(draftKey());
+      }
+      function draftLoadLocal() {
+        if (!draftActive()) return '';
+        try { var o = JSON.parse(lsGet(draftKey()) || 'null'); return o && o.t ? String(o.t) : ''; } catch (e) { return ''; }
+      }
+      function draftSendNow() {
+        if (!draftActive() || draftSaving) return Promise.resolve();
+        var text = $('kommentar').value;
+        if (text === draftSent) return Promise.resolve();
+        draftSaving = true;
+        return api('saveDraft', { name: session.name, pin: session.pin, text: text }, true).then(function (r) {
+          if (r && r.ok) draftSent = text;
+        }, function () {}).then(function () {
+          draftSaving = false;
+          if (draftActive() && $('kommentar').value !== draftSent) draftSchedule();
+        });
+      }
+      function draftSchedule() {
+        clearTimeout(draftTimer);
+        draftTimer = setTimeout(draftSendNow, 2000);
+      }
+      function draftFlush() {
+        if (!draftActive()) return;
+        draftSaveLocal();
+        draftSendNow();
+      }
+      $('kommentar').addEventListener('input', function () { draftSaveLocal(); if (draftActive()) draftSchedule(); });
+      $('kommentar').addEventListener('blur', function () { draftSaveLocal(); draftSendNow(); });
+      setInterval(function () { if (draftActive() && !document.hidden) draftSendNow(); }, 30000);
+
+      function updateDraftInfo() {
+        var box = $('draftInfo');
+        if (!draftActive()) { box.classList.add('hidden'); box.textContent = ''; return; }
+        var ids = {}, n = 0;
+        draftEntries.forEach(function (e) { ids[e.id] = 1; if (e.state === 'done') n++; });
+        draftServer.forEach(function (it) { if (!ids[it.cid]) n++; });
+        box.textContent = t('draft_note') + (n ? ' · ' + t('draft_saved', { n: n }) : '');
+        box.classList.remove('hidden');
+      }
+      function dthumb(src, badge, cls) {
+        var w = el('div', { className: 'dthumb' + (cls ? ' ' + cls : '') });
+        if (src) {
+          var img = el('img', { alt: '' });
+          img.onerror = function () { img.replaceWith(el('div', { className: 'ph' }, 'Foto')); };
+          img.src = src;
+          w.appendChild(img);
+        } else w.appendChild(el('div', { className: 'ph' }, 'Foto'));
+        w.appendChild(el('span', { className: 'bdg' }, badge));
+        return w;
+      }
+      function renderDraftThumbs() {
+        var box = $('thumbs');
+        box.innerHTML = '';
+        var local = {};
+        draftEntries.forEach(function (e) { local[e.id] = 1; });
+        draftServer.forEach(function (it) { if (!local[it.cid]) box.appendChild(dthumb(it.thumb, '✓', 'srv')); });
+        draftEntries.forEach(function (e) {
+          var badge = e.state === 'done' ? '✓' : (e.state === 'err' ? '⚠' : '⏳');
+          var w = dthumb(e.url, badge, e.state === 'err' ? 'err' : (e.state === 'done' ? 'done' : 'busy'));
+          if (e.state === 'err') {
+            w.setAttribute('title', t('draft_retry'));
+            w.addEventListener('click', function () { e.state = 'wait'; enqueueDraftUpload(e); renderDraftThumbs(); });
+          }
+          box.appendChild(w);
+        });
+        updateDraftInfo();
+      }
+      function enqueueDraftUpload(e) {
+        draftQueue = draftQueue.then(function () {
+          if (!session || e.state === 'done') return;
+          e.state = 'up';
+          renderDraftThumbs();
+          return preparePhoto(e.file).then(function (ph) {
+            return api('uploadDraftFoto', { name: session.name, pin: session.pin, clientId: e.id, dataBase64: ph.b64, mimeType: ph.mime }, true);
+          }).then(function () { e.state = 'done'; }, function (err) { e.state = 'err'; e.err = translateServer(err); })
+            .then(renderDraftThumbs);
+        });
+        return draftQueue;
+      }
+      function onDraftPicks() {
+        var files = Array.prototype.slice.call($('fotos').files || []);
+        try { $('fotos').value = ''; } catch (e) {}
+        files.forEach(function (file) {
+          var e = { id: randomId(), file: file, url: '', state: 'wait' };
+          try { e.url = URL.createObjectURL(file); } catch (x) {}
+          draftEntries.push(e);
+          enqueueDraftUpload(e);
+        });
+        renderDraftThumbs();
+      }
+      function loadDraftServerPhotos() {
+        if (!draftActive()) return Promise.resolve();
+        var acc = [], off = 0;
+        function pg() {
+          return api('getDraftFotos', { name: session.name, pin: session.pin, offset: off }, true).then(function (r) {
+            var f = (r && r.fotos) || [];
+            acc = acc.concat(f);
+            off += f.length;
+            if (r && r.more && f.length) return pg();
+          });
+        }
+        return pg().then(function () { draftServer = acc; renderDraftThumbs(); }, function () {});
+      }
+      function resetDraftState(afterFinish) {
+        clearTimeout(draftTimer);
+        draftEntries.forEach(function (e) { try { if (e.url) URL.revokeObjectURL(e.url); } catch (x) {} });
+        draftEntries = []; draftServer = []; draftSent = ''; draftSaving = false;
+        draftQueue = Promise.resolve();
+        $('thumbs').innerHTML = '';
+        $('draftInfo').classList.add('hidden');
+        if (session && afterFinish) lsDelPrefix(draftKeyPrefix());
+        if (!afterFinish) { $('kommentar').value = ''; try { $('fotos').value = ''; } catch (e) {} }
+      }
+      /** After login / reload: bring back text (local first, else server) and the saved photo thumbnails. */
+      function onDraftSessionStart() {
+        resetDraftState(false);
+        if (!draftActive()) return;
+        var srv = session.draft && session.draft.startMs === shiftStart() ? String(session.draft.text || '') : '';
+        var v = draftLoadLocal() || srv;
+        if (v) $('kommentar').value = v;
+        draftSent = srv;
+        if ($('kommentar').value !== draftSent) draftSchedule();
+        updateDraftInfo();
+        loadDraftServerPhotos();
+      }
+      /** «Начал» was accepted: text/photos prepared before it now belong to the shift. */
+      function onShiftStarted() {
+        if (!draftActive()) return;
+        draftSaveLocal();
+        draftSent = '';
+        if ($('kommentar').value) draftSchedule();
+        if (($('fotos').files || []).length) onDraftPicks();
+        updateDraftInfo();
+      }
+      /** App back in the foreground: restore text if the page lost it, refresh server-side photo list. */
+      function onDraftResume() {
+        if (!session || !session.clock) return;
+        if (!draftActive()) { if (draftEntries.length || draftServer.length) resetDraftState(true); return; }
+        if (!$('kommentar').value) {
+          var loc = draftLoadLocal();
+          if (loc) { $('kommentar').value = loc; draftSchedule(); }
+          else api('getDraft', { name: session.name, pin: session.pin }, true).then(function (r) {
+            var d = r && r.draft;
+            if (d && d.startMs === shiftStart() && d.text && !$('kommentar').value) { $('kommentar').value = d.text; draftSent = d.text; }
+          }, function () {});
+        }
+        loadDraftServerPhotos();
+      }
+
+      /* ---------- Todos (список дел) + ➕ im Archiv ---------- */
+      var objCtx = null;                // {o, onChange}
+      var todoPending = null;           // {ids, opts}
+      var todoSeen = {};
+      function closeSheets() {
+        micStop();
+        ['objMenu', 'objFoto', 'todoForm', 'todoPop'].forEach(function (id) { $(id).classList.remove('on'); });
+      }
+      function tomorrowISO() {
+        var p = todayISO().split('-');
+        var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 1));
+        return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+      }
+      function openObjMenu(o, onChange) {
+        objCtx = { o: o, onChange: onChange };
+        $('omTitle').textContent = o.name;
+        $('omMeta').textContent = o.adresse || '';
+        $('objMenu').classList.add('on');
+      }
+      $('omCancel').addEventListener('click', function () { $('objMenu').classList.remove('on'); });
+      $('objMenu').addEventListener('click', function (e) { if (e.target === $('objMenu')) $('objMenu').classList.remove('on'); });
+
+      var ofBusy = false;
+      $('omFoto').addEventListener('click', function () {
+        if (!objCtx) return;
+        $('objMenu').classList.remove('on');
+        $('ofMeta').textContent = t('of_meta', { obj: objCtx.o.name, who: session.name });
+        try { $('ofFotos').value = ''; } catch (e) {}
+        $('ofThumbs').innerHTML = '';
+        $('ofStatus').textContent = '';
+        $('ofClose').disabled = false;
+        $('objFoto').classList.add('on');
+      });
+      $('ofFotos').addEventListener('change', function () {
+        if (!session || !objCtx || ofBusy) return;
+        var o = objCtx.o, files = Array.prototype.slice.call($('ofFotos').files || []);
+        try { $('ofFotos').value = ''; } catch (e) {}
+        if (!files.length) return;
+        ofBusy = true;
+        $('ofClose').disabled = true;
+        var ok = 0, failed = 0, msgs = [], chain = Promise.resolve();
+        files.forEach(function (file, i) {
+          var url = ''; try { url = URL.createObjectURL(file); } catch (x) {}
+          var th = dthumb(url, '⏳', 'busy');
+          $('ofThumbs').appendChild(th);
+          chain = chain.then(function () {
+            $('ofStatus').textContent = t('of_up', { i: i + 1, n: files.length });
+            return preparePhoto(file).then(function (ph) {
+              return api('uploadObjektFoto', { name: session.name, pin: session.pin, objekt: o.name, clientId: randomId(), dataBase64: ph.b64, mimeType: ph.mime });
+            }).then(function () { ok++; th.querySelector('.bdg').textContent = '✓'; },
+              function (e) { failed++; msgs.push((i + 1) + ': ' + translateServer(e)); th.querySelector('.bdg').textContent = '⚠'; });
+          });
+        });
+        chain.then(function () {
+          ofBusy = false;
+          $('ofClose').disabled = false;
+          $('ofStatus').textContent = t('of_done', { n: ok }) + (failed ? t('of_fail', { n: failed, msgs: msgs.join('; ') }) : '');
+          if (ok) {
+            o.fotos = true;
+            var box = Array.prototype.find ? Array.prototype.find.call(session.objekte, function (x) { return x.name === o.name; }) : null;
+            if (box) box.fotos = true;
+            if (objCtx && objCtx.onChange) objCtx.onChange();
+          }
+        });
+      });
+      $('ofClose').addEventListener('click', function () { if (!ofBusy) $('objFoto').classList.remove('on'); });
+
+      $('omTodo').addEventListener('click', function () {
+        if (!objCtx) return;
+        $('objMenu').classList.remove('on');
+        $('tfMeta').textContent = t('tf_meta', { obj: objCtx.o.name });
+        $('tfDate').min = todayISO();
+        $('tfDate').value = tomorrowISO();
+        $('tfText').value = '';
+        $('tfErr').textContent = '';
+        $('tfSave').disabled = false;
+        $('todoForm').classList.add('on');
+        try { $('tfText').focus(); } catch (e) {}
+      });
+      $('tfCancel').addEventListener('click', function () { micStop(); $('todoForm').classList.remove('on'); });
+      $('tfSave').addEventListener('click', function () {
+        micStop();
+        if (!session || !objCtx) return;
+        var datum = $('tfDate').value, text = $('tfText').value.trim();
+        $('tfErr').textContent = '';
+        if (!text) { $('tfErr').textContent = t('tf_err_text'); return; }
+        if (!datum || datum < todayISO()) { $('tfErr').textContent = t('tf_err_date'); return; }
+        $('tfSave').disabled = true;
+        api('addTodo', { name: session.name, pin: session.pin, objekt: objCtx.o.name, datum: datum, text: text, clientId: randomId() }).then(function () {
+          $('todoForm').classList.remove('on');
+          showInfo(t('tf_saved', { date: fmtDShort(datum) }));
+          setTimeout(function () { showInfo(''); }, 6000);
+          if (objCtx && objCtx.onChange) objCtx.onChange();
+        }).catch(function (e) {
+          $('tfErr').textContent = translateServer(e) || t('err_save');
+        }).then(function () { $('tfSave').disabled = false; });
+      });
+
+      /** Modal with unconfirmed to-dos (due today / overdue). opts: {objekt, onConfirmed} */
+      function showTodoPopup(list, opts) {
+        if (!list || !list.length) return;
+        todoPending = { ids: list.map(function (x) { return x.id; }), opts: opts || {} };
+        var box = $('tpList');
+        box.innerHTML = '';
+        list.forEach(function (td) {
+          var it = el('div', { className: 'tditem' });
+          it.appendChild(el('div', { className: 'tdhead' }, t('tp_for', { obj: td.objekt, who: td.von, date: fmtDShort(td.erstellt || td.datum) })));
+          it.appendChild(el('div', { className: 'tdtext' }, td.text));
+          it.appendChild(el('div', { className: 'tdconf' }, t('tp_due', { date: fmtDShort(td.datum) })));
+          box.appendChild(it);
+        });
+        $('tpErr').textContent = '';
+        $('tpOk').disabled = false;
+        $('tpOk').textContent = t('tp_ok');
+        $('todoPop').classList.add('on');
+      }
+      $('tpOk').addEventListener('click', function () {
+        if (!session || !todoPending) return;
+        var pend = todoPending;
+        $('tpOk').disabled = true;
+        $('tpOk').textContent = t('tp_saving');
+        api('confirmTodos', { name: session.name, pin: session.pin, ids: pend.ids }).then(function () {
+          session.todos = (session.todos || []).filter(function (x) { return pend.ids.indexOf(x.id) < 0; });
+          todoPending = null;
+          $('todoPop').classList.remove('on');
+          if (pend.opts.onConfirmed) pend.opts.onConfirmed();
+        }).catch(function (e) {
+          $('tpErr').textContent = translateServer(e) || t('err_save');
+          $('tpOk').disabled = false;
+          $('tpOk').textContent = t('tp_ok');
+        });
+      });
+      $('tpLater').addEventListener('click', function () { todoPending = null; $('todoPop').classList.remove('on'); });
+
+      function todosFor(objekt) {
+        return (session && session.todos || []).filter(function (x) { return x.objekt === objekt; });
+      }
+      /** On app open: the open shift's object, else the selected object, else every unconfirmed list. */
+      function maybeShowTodosOnOpen() {
+        if (!session || session.rolle === 'Admin' || !(session.todos || []).length) return;
+        var cs = session.clockState, list;
+        if (session.clock && cs && cs.status !== 'off') list = todosFor(cs.objekt);
+        else {
+          var sel = $('objekt').value;
+          list = sel && sel !== NEU ? todosFor(sel) : [];
+          if (!list.length) list = session.todos.slice();
+        }
+        if (list.length) showTodoPopup(list, {});
+      }
+      function maybeShowTodosForSelection() {
+        if (!session || session.rolle === 'Admin' || !session.clock) return;
+        var cs = session.clockState;
+        if (cs && cs.status !== 'off') return;
+        var sel = $('objekt').value, list = sel ? todosFor(sel) : [];
+        if (!list.length || todoSeen[sel] || $('todoPop').classList.contains('on')) return;
+        todoSeen[sel] = true;
+        showTodoPopup(list, {});
+      }
+
+      /* ---------- v21: 🎤 dictation (Web Speech API, only on a top-level HTTPS page) ---------- */
+      var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      function micAllowed() {
+        if (!SpeechRec || window.isSecureContext === false) return false;
+        try { if (window.top !== window.self) return false; } catch (e) { return false; }   // Apps Script iframe: no microphone
+        var pol = document.permissionsPolicy || document.featurePolicy;
+        try { if (pol && pol.allowsFeature && !pol.allowsFeature('microphone')) return false; } catch (e2) {}
+        return true;
+      }
+      var MIC_OK = micAllowed();
+      var mic = null;
+      /** Joins recognition results; Chrome Android sometimes repeats the whole phrase in the next result. */
+      function speechText(results) {
+        var parts = [];
+        for (var i = 0; i < (results ? results.length : 0); i++) {
+          var r = results[i], s = String((r && r[0] && r[0].transcript) || '').trim();
+          if (!s) continue;
+          var last = parts[parts.length - 1];
+          if (last && s.toLowerCase().indexOf(last.toLowerCase()) === 0) parts[parts.length - 1] = s;
+          else parts.push(s);
+        }
+        return parts.join(' ');
+      }
+      function micStop() {
+        if (!mic) return;
+        var m = mic;
+        mic = null;
+        m.btn.classList.remove('rec');
+        m.btn.setAttribute('aria-pressed', 'false');
+        m.status.classList.remove('on');
+        try { m.rec.stop(); } catch (e) {}
+      }
+      function micStart(ta, btn, status) {
+        micStop();
+        var rec;
+        try { rec = new SpeechRec(); } catch (e) { showInfo(t('mic_error')); return; }
+        rec.lang = lang === 'de' ? 'de-DE' : 'ru-RU';
+        rec.interimResults = true;
+        rec.continuous = true;
+        rec.maxAlternatives = 1;
+        var base = ta.value;
+        var m = mic = { rec: rec, ta: ta, btn: btn, status: status };
+        rec.onresult = function (ev) {
+          if (mic !== m) return;
+          var said = speechText(ev.results);
+          var v = said ? base + (base && !/\s$/.test(base) ? ' ' : '') + said : base;
+          ta.value = v.slice(0, ta.maxLength > 0 ? ta.maxLength : 2000);
+          ta.dispatchEvent(new Event('input', { bubbles: true }));   // draft autosave
+        };
+        rec.onerror = function (ev) {
+          var code = ev && ev.error;
+          if (code === 'not-allowed' || code === 'service-not-allowed') showInfo(t('mic_denied'));
+          else if (code && code !== 'no-speech' && code !== 'aborted') showInfo(t('mic_error'));
+        };
+        rec.onend = function () {
+          if (mic === m) micStop();
+          ta.dispatchEvent(new Event('blur'));
+        };
+        btn.classList.add('rec');
+        btn.setAttribute('aria-pressed', 'true');
+        status.classList.add('on');
+        showInfo('');
+        try { rec.start(); } catch (e3) { micStop(); showInfo(t('mic_error')); }
+      }
+      function setupMic(id, hintId) {
+        var ta = $(id);
+        if (!ta || !MIC_OK) return;          // no API / iframe: keep the Gboard hint
+        var wrap = el('div', { className: 'micwrap' });
+        ta.parentNode.insertBefore(wrap, ta);
+        wrap.appendChild(ta);
+        var btn = el('button', { type: 'button', className: 'micbtn', 'aria-pressed': 'false', 'data-mic': id,
+                                 'data-i18n-aria': 'mic_label', 'aria-label': t('mic_label'), title: t('mic_label') }, '🎤');
+        wrap.appendChild(btn);
+        var status = el('p', { className: 'michint', 'data-i18n': 'mic_listening' }, t('mic_listening'));
+        wrap.parentNode.insertBefore(status, wrap.nextSibling);
+        if (hintId && $(hintId)) $(hintId).classList.add('hidden');
+        btn.addEventListener('click', function () {
+          if (mic && mic.ta === ta) micStop(); else micStart(ta, btn, status);
+        });
+      }
+      setupMic('kommentar', 'kommentarHint');
+      setupMic('ntText', 'ntMicHint');
+      setupMic('tfText', 'tfHint');
+      $('langBtn').addEventListener('click', function () {
+        micStop();
+        Array.prototype.forEach.call(document.querySelectorAll('.micbtn'), function (b) {
+          b.setAttribute('aria-label', t('mic_label')); b.title = t('mic_label');
+        });
+      });
+
+      applyI18n();
+      renderWho();
+      $('datum').value = BOOT.heute || todayISO();
+      if (!STANDALONE && BOOT.newUrl) {        // old Apps Script link: point to the new page
+        var pre = BOOT.preselect || lsGet(LS_KEY);
+        $('newAppLink').href = BOOT.newUrl + (pre ? '?m=' + encodeURIComponent(pre) : '');
+        $('newAppLink').textContent = String(BOOT.newUrl).replace(/^https:\/\//, '').replace(/\/$/, '');
+        $('newAppBanner').classList.add('on');
+      }
+      if (STANDALONE) {
+        var mq = /[?&]m=([^&#]*)/.exec(location.search || '');
+        var mParam = '';
+        try { mParam = mq ? decodeURIComponent(mq[1].replace(/\+/g, ' ')) : ''; } catch (e) { mParam = ''; }
+        api('boot', { m: mParam }, true).then(function (b) {
+          if (b.heute) { BOOT.heute = b.heute; if (!session) $('datum').value = b.heute; }
+          if (b.preselect) BOOT.preselect = b.preselect;
+          fillWorkers(b.workers);
+          renderWho();
+          if (!workers.length && !session) showError(t('err_no_workers'));
+        }, function (e) {
+          if (!session) showError(t('err_boot', { error: cleanMsg(e) }));
+        });
+      } else if (BOOT.ok === false) {
+        showError(t('err_boot', { error: BOOT.error || '' }));
+      } else if (!workers.length) {
+        showError(t('err_no_workers'));
+      }
+      resumeSession();
+    })();
+  </script>
+</body>
+</html>
